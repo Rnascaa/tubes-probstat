@@ -49,6 +49,18 @@
 
 \graphicspath{{gambar/}}
 
+\newcommand{\GambarAnalisis}[3]{%
+  \begin{figure}[!htbp]
+    \centering
+    \IfFileExists{gambar/figure/#1}{%
+      \includegraphics[width=.94\linewidth,height=.43\textheight,keepaspectratio]{gambar/figure/#1}%
+    }{%
+      \fbox{\parbox[c][2.65cm][c]{.90\linewidth}{\centering Gambar belum tersedia}}%
+    }
+    \caption{#2}\label{#3}
+  \end{figure}%
+}
+
 \AtBeginEnvironment{quote}{\onehalfspacing}
 \AtBeginEnvironment{quotation}{\onehalfspacing}
 \AtBeginEnvironment{verse}{\onehalfspacing}

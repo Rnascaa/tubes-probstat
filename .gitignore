@@ -18,6 +18,9 @@
 *.toc
 *.xdv
 
+# Ekspor survei yang memuat identitas responden.
+/docs/* - Responden.csv
+
 # Local credentials
 .env
 .env.*

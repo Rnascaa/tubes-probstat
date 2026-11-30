@@ -1,0 +1,52 @@
+{
+  "waktu_qa_utc": "2026-11-30T10:16:17.796326+00:00",
+  "status": "LULUS",
+  "jumlah_pemeriksaan": 9,
+  "gagal": 0,
+  "galat": 0,
+  "toleransi_numerik": {
+    "relatif": 1e-11,
+    "absolut": 1e-11
+  },
+  "metode": "Fraction dan statistics untuk hitungan independen; pandas untuk pembanding momen terkoreksi.",
+  "sha256_program_qa": "50e5c45185163ccc7d02fd15298b4327584e4eb436aa4e0bb3dce10a257517d8",
+  "sha256_manifest_diperiksa": "2f9ec24b8da6fff1884db6ab37960398df65125316aed79c40d2f5cc30adeffe",
+  "pemeriksaan": [
+    {
+      "pemeriksaan": "test_01_sumber_dan_keluaran_tidak_berubah",
+      "status": "LULUS"
+    },
+    {
+      "pemeriksaan": "test_02_seluruh_respons_dipertahankan_dan_cocok",
+      "status": "LULUS"
+    },
+    {
+      "pemeriksaan": "test_03_deskriptif_dasar_dengan_aritmetika_rasional",
+      "status": "LULUS"
+    },
+    {
+      "pemeriksaan": "test_04_kuartil_linear_tipe_7",
+      "status": "LULUS"
+    },
+    {
+      "pemeriksaan": "test_05_modus_dan_frekuensi",
+      "status": "LULUS"
+    },
+    {
+      "pemeriksaan": "test_06_skewness_kurtosis_dengan_momen_rasional",
+      "status": "LULUS"
+    },
+    {
+      "pemeriksaan": "test_07_kelompok_berulang_dan_penandaan_iqr",
+      "status": "LULUS"
+    },
+    {
+      "pemeriksaan": "test_08_privat_dan_batas_keluaran",
+      "status": "LULUS"
+    },
+    {
+      "pemeriksaan": "test_09_konsistensi_csv_json_dan_satuan",
+      "status": "LULUS"
+    }
+  ]
+}

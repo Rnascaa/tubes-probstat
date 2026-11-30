@@ -12,8 +12,8 @@ Penelitian ini mengkaji hubungan durasi bermain game dengan waktu belajar mandir
 
 | Variabel | Definisi operasional | Satuan |
 | --- | --- | --- |
-| X: durasi bermain game | Total waktu bermain game digital melalui ponsel, komputer, atau konsol selama tujuh hari terakhir, dibagi tujuh. Hari tanpa bermain tetap dihitung. | Jam/hari |
-| Y: waktu belajar mandiri | Total waktu belajar di luar perkuliahan terjadwal selama tujuh hari terakhir, dibagi tujuh. Meliputi membaca materi, mengulang pelajaran, mengerjakan tugas, dan latihan soal. Waktu yang bersamaan dengan bermain game tidak dihitung sebagai waktu belajar. | Jam/hari |
+| X: durasi bermain game | Total durasi bermain game selama tujuh hari terakhir menurut jawaban responden. | jam/7 hari |
+| Y: waktu belajar mandiri | Total durasi belajar mandiri selama tujuh hari terakhir menurut jawaban responden. | jam/7 hari |
 
 Istilah *pengaruh* dalam judul dianalisis sebagai hubungan statistik melalui regresi linier sederhana. Data survei observasional tidak cukup untuk menyimpulkan hubungan sebab akibat.
 
@@ -29,15 +29,15 @@ Istilah *pengaruh* dalam judul dianalisis sebagai hubungan statistik melalui reg
 
 ## Status pengerjaan
 
-Repositori saat ini memuat kerangka laporan, definisi variabel, metode analisis, rumus, serta [PDF laporan](main.pdf). Tabel data mentah, nilai hasil perhitungan, grafik, dokumentasi survei, dan sebagian interpretasi masih berupa placeholder yang perlu dilengkapi dari data nyata.
+Laporan [PDF](main.pdf) memuat analisis 108 pasangan durasi dari mahasiswa aktif berbagai perguruan tinggi dan tabel pasangan berkode. Kode, hasil terperinci, pemeriksaan, dan perintah reproduksi tercantum dalam [catatan verifikasi](analisis/2026-12-01/lanjutan/catatan-verifikasi.md).
 
-Contoh kode Python tersedia di lampiran dalam `isi.tex`. Berkas data `data_tubes.csv` yang dirujuk contoh tersebut dan skrip Python terpisah belum tersedia di repositori.
+Tujuh grafik masih berupa placeholder. Gunakan [panduan gambar](panduan-gambar.md) untuk memasang grafik sebelum pemeriksaan akhir.
 
 ## Alur pengerjaan tugas
 
 Tahapan berikut mengikuti [spesifikasi tugas besar](docs/spek-tugas.pdf) dan kerangka dalam `isi.tex`.
 
-1. Menetapkan populasi, sampel, dan instrumen survei. Rancangan laporan menyasar mahasiswa aktif ITERA angkatan 2024 sampai 2026 melalui kuesioner daring. Definisi populasi dan sampel perlu dipastikan terlebih dahulu dengan dosen pengampu.
+1. Menetapkan populasi, sampel, dan instrumen survei. Penelitian mencakup mahasiswa aktif lintas perguruan tinggi. Bukti konfirmasi definisi populasi dan sampel dari dosen pengampu perlu dicatat sebelum pengumpulan.
 2. Mengumpulkan sedikitnya 50 pasangan data numerik X dan Y dari responden nyata. Mencatat sumber, prosedur pengumpulan, dan bukti survei, lalu menyusun tabel data mentah dengan satu baris per responden.
 3. Memeriksa kelengkapan dan konsistensi satuan data. Menghitung minimum, maksimum, rentang, rata-rata, variansi sampel, dan standar deviasi, kemudian membuat histogram X dan Y.
 4. Menaksir rata-rata dan variansi populasi pada tingkat kepercayaan 90% dan 95%. Menyertakan langkah perhitungan, galat estimasi, serta visualisasi distribusi normal dan chi-square yang diminta dalam spesifikasi.
@@ -54,9 +54,9 @@ Tahapan berikut mengikuti [spesifikasi tugas besar](docs/spek-tugas.pdf) dan ker
 | Bab I: Pendahuluan | Latar belakang, rumusan masalah, dan tujuan penelitian. |
 | Bab II: Metodologi | Definisi variabel, populasi dan sampel, prosedur pengumpulan data, serta metode analisis. |
 | Bab III: Hasil dan Pembahasan | Statistik deskriptif dan penaksiran parameter, uji hipotesis, pembagian kelompok, uji F, regresi linier sederhana, dan analisis hasil terintegrasi. |
-| Bab IV: Kesimpulan | Jawaban atas rumusan masalah dan saran berdasarkan hasil penelitian. |
+| Bab IV: Kesimpulan | Jawaban atas rumusan masalah berdasarkan hasil penelitian. |
 | Daftar pustaka | Referensi yang digunakan dalam laporan. |
-| Lampiran | Data mentah, kode analisis, uraian perhitungan manual, serta dokumentasi dan bukti pengumpulan data. |
+| Lampiran | Pasangan durasi berkode, uraian perhitungan, dokumentasi survei, dan cuplikan perhitungan regresi. |
 
 ## Struktur berkas
 
@@ -75,7 +75,7 @@ Tahapan berikut mengikuti [spesifikasi tugas besar](docs/spek-tugas.pdf) dan ker
 | `.gitignore` | Mengecualikan folder `tmp/` dan berkas bantu kompilasi dari Git. |
 | `.gitattributes` | Menandai PDF dan PNG sebagai berkas biner. |
 
-Untuk memperbarui isi penelitian, sunting `isi.tex`; untuk memperbarui judul atau identitas kelompok, sunting `identitas.tex`. Tambahkan aset grafik ke `gambar/` dan sumber pustaka ke `referensi.bib`, lalu kompilasi melalui `main.tex`.
+Untuk memperbarui pembahasan, sunting `isi.tex`. Identitas laporan ada di `identitas.tex`. Letakkan grafik di `gambar/figure/` sesuai panduan gambar dan tambahkan sumber pustaka ke `referensi.bib` jika diperlukan.
 
 ## Kompilasi laporan
 

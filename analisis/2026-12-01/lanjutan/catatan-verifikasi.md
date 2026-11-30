@@ -1,0 +1,58 @@
+# Catatan analisis dan verifikasi
+
+## Data dan reproduksi
+
+Analisis memakai [dataset berkode](../data/data_bersih_anonim.csv) yang berisi 108 baris dengan kolom ID Responden, X, dan Y. Satuan kedua durasi adalah jam/7 hari. Pengulangan validasi dan perhitungan deskriptif mencocokkan seluruh pasangan dengan kedua ekspor survei. Seluruh responden tercatat aktif dan setuju berpartisipasi. Normalisasi dua sel sumber menyelaraskan format untuk satu nilai 10,5, dengan nol perubahan numerik, imputasi, atau penghapusan. Nol, nilai ekstrem yang layak secara waktu, dan pasangan durasi yang kebetulan sama tetap dipakai. Bukti serta rincian perhitungan ada di [validasi awal](../dokumentasi/validasi_dan_perhitungan.md).
+
+Jalankan dari folder utama repositori.
+
+```powershell
+python -m pip install -r analisis/2026-12-01/requirements.txt
+python analisis/2026-12-01/src/analisis_deskriptif.py
+python analisis/2026-12-01/tests/qa_deskriptif.py
+python analisis/2026-12-01/lanjutan/analisis_inferensial.py
+python analisis/2026-12-01/lanjutan/tabel_laporan.py
+```
+
+Tahap validasi ulang memerlukan dua ekspor sumber lokal. Dua perintah terakhir memakai dataset berkode dan keluaran deskriptif. Setelah menjalankan analisis pada data yang berubah, periksa ulang keputusan metodologis, contoh prediksi, dan angka dalam narasi. Tabel yang dihasilkan ulang memakai angka hasil eksekusi terbaru.
+
+| Keluaran | Isi |
+| --- | --- |
+| [analisis_inferensial.py](analisis_inferensial.py) | Perhitungan, pemeriksaan silang, dan ekspor sumber gambar. |
+| [tabel_laporan.py](tabel_laporan.py) | Baris tabel laporan dari data dan keluaran analisis yang sudah diperiksa. |
+| [inferensi.json](hasil/inferensi.json) | Hasil lengkap berpresisi penuh, versi pustaka, sidik dataset, dan pengaturan bootstrap. |
+| [interval.csv](hasil/interval.csv), [uji_rata_rata.csv](hasil/uji_rata_rata.csv), [titik_f.csv](hasil/titik_f.csv) | Selang, daerah penolakan, dan parameter distribusi. |
+| [kelompok.csv](hasil/kelompok.csv), [anggota_kelompok.csv](hasil/anggota_kelompok.csv) | Statistik kelompok dan alokasi tiap ID berkode. |
+| [histogram.csv](hasil/histogram.csv), [koordinat_regresi.csv](hasil/koordinat_regresi.csv), [qq_residual.csv](hasil/qq_residual.csv) | Frekuensi kelas, pasangan pengamatan, hasil taksiran, residual, leverage, Cook, dan kuantil Q–Q. |
+| [panduan-gambar.md](../../../panduan-gambar.md) | Nama, lokasi, data, sumbu, titik kritis, dan pemeriksaan manual setiap gambar. |
+
+Pertahankan ekspor beridentitas dalam arsip lokal tim yang terbatas. Berkas berakhiran `Responden.csv` dikecualikan dari pelacakan Git. Kode dan urutan dari ekspor awal memungkinkan penautan kembali bagi pihak yang memiliki ekspor sumber. Bagikan data berkode dan ringkasan saja untuk analisis. Identitas penyusun tercantum pada sampul sesuai spesifikasi.
+
+## Pilihan metode dan hasil
+
+| Analisis | Keputusan dan pemeriksaan |
+| --- | --- |
+| Rata-rata dan variansi | Selang 90% dan 95% memakai pendekatan normal dengan galat baku sampel dan pembanding Student-t dengan 107 derajat kebebasan. Variansi memakai selang chi-kuadrat dengan 107 derajat kebebasan dan pembanding bootstrap persentil dari 20.000 ulangan, dengan seed 20261201. Kemencengan dan hasil Shapiro–Wilk, terutama untuk X, membatasi interpretasi cakupan metode klasik. Bootstrap mewarisi keterbatasan sampel sukarela dan independensi. |
+| Uji rata-rata | Tolok ukur ilustratif 14 jam/7 hari berasal dari skenario 2 jam sehari selama tujuh hari. Nilai tersebut bukan standar resmi dan dipakai untuk mendemonstrasikan tiga arah pengujian. Uji Student-t satu sampel memberi nilai-p 0,8909 untuk kiri, 0,1091 untuk kanan, dan 0,2181 untuk dua arah. Semua keputusan gagal menolak H₀ pada taraf 10%, 5%, dan 1%. |
+| Uji variansi | Median X sebesar 3 jam/7 hari membagi data menjadi 59 dan 49 responden. Enam jawaban tepat pada median masuk kelompok 1. Uji F memakai rasio variansi Y kelompok 1 terhadap kelompok 2, yaitu 0,6944, dengan df (58, 48) dan nilai-p 0,1841. Kedua taraf gagal menolak H₀. Brown–Forsythe menghasilkan nilai-p 0,6627. Shapiro–Wilk memberi bukti penyimpangan dari normalitas di kedua kelompok. |
+| Regresi | Kemiringan 0,3016, korelasi 0,2634, dan R² 0,0694. Uji t klasik memberi nilai-p 0,0059 dan HC3 memberi 0,1128. Prediksi interpolasi pada X = 14 adalah 17,5091 dan ekstrapolasi pada X = 90 adalah 40,4273 jam/7 hari. |
+| Diagnostik | Shapiro–Wilk residual memberi nilai-p 2,27 × 10⁻⁶. Breusch–Pagan versi Koenker memberi 0,0131 dan RESET dengan HC3 memberi 0,4766. Tujuh pengamatan melewati ambang Cook 4/108. Kemiringan sesudah mengecualikan sementara R032 adalah 0,4405 dengan nilai-p HC3 0,0333. Setelah mengecualikan seluruh pengamatan bertanda Cook, kemiringannya 0,1063 dengan nilai-p 0,3665. Model utama tetap memakai seluruh 108 pasangan. |
+
+Pengukuran berlangsung selama satu pekan per responden dengan pelaporan durasi mandiri. Kesalahan ingatan, pembulatan, atau lingkungan akademik yang sama dapat memengaruhi jawaban. Desain observasional dan pengambilan sampel nonacak membatasi inferensi kausal dan generalisasi.
+
+## Bukti verifikasi
+
+- [x] Rekonsiliasi kedua ekspor, kelengkapan, kode unik, persetujuan, status mahasiswa aktif, batas durasi, dan angka deskriptif. Kesembilan pemeriksaan [QA deskriptif](../hasil/qa.json) lulus. Sidik SHA-256 CSV sumber dan spesifikasi sesuai [manifest](../hasil/manifest.json).
+- [x] Pemeriksaan silang inferensi. Selang rata-rata dibandingkan dengan fungsi interval SciPy, kuantil chi-kuadrat dengan fungsi gamma tak lengkap, dan peluang ekor F dengan fungsi beta tak lengkap serta pertukaran derajat kebebasan. Uji rata-rata diperiksa dengan uji satu sampel SciPy. Brown–Forsythe setara dengan ANOVA simpangan mutlak dari median kelompok.
+- [x] Verifikasi regresi dan keputusan. Rumus jumlah terpusat dan kandidat uji dibandingkan dengan SciPy serta Statsmodels. Jarak Cook dan kovariansi HC3 diperiksa lewat rumus. Keputusan uji klasik berdasarkan nilai kritis cocok dengan keputusan berdasarkan nilai-p. Frekuensi histogram dijumlahkan untuk tiap variabel dan diperiksa dengan pengelompokan kedua.
+- [x] Kerangka dan substansi sesuai [spesifikasi](../../../docs/spek-tugas.pdf). Bab I–IV, subbab 3.1–3.6, parameter 90% dan 95%, sembilan uji rata-rata, titik f(0,01) dan f(0,05), contoh interpolasi dan ekstrapolasi, uji kemiringan 95%, diagnostik, dan interpretasi terintegrasi tercantum.
+- [x] Daftar pustaka APA dan rujukan silang muncul pada hasil kompilasi. Sumber metodologi yang dipakai ialah [Montgomery dan Runger (2018)](https://www.wiley.com/en-us/applied-statistics-and-probability-for-engineers-7th-edition-p-9781119400363) dan [Brown dan Forsythe (1974)](https://doi.org/10.1080/01621459.1974.10482955). Konteks penelitian merujuk pada studi penggunaan waktu mahasiswa oleh [Park dan Swanson (2021)](https://doi.org/10.1177/2332858421995215).
+- [x] Sampul dan lampiran. Judul 16 pt Times New Roman tebal menempati empat baris dengan bidang judul 15,3 cm. Pasangan data yang diekstrak dari PDF identik dengan semua 108 baris dataset berkode. Pencarian nama lengkap, NIM, dan email responden pada keluaran analisis serta bagian laporan di luar sampul tidak menemukan padanan.
+- [x] PDF 28 halaman dikompilasi dengan XeLaTeX, Biber, lalu dua lintasan XeLaTeX. Latar Belakang menempati halaman 1. Kesebelas tabel selebar bidang teks, bergaris di setiap sel, dan memiliki judul rata tengah di bawahnya. Tabel responden mengulang kepala kolom di empat halaman dan tautan dari Daftar Tabel menuju halaman awal tabel. Log akhir bersih dari galat, kotak yang melampaui margin, dan rujukan atau sitasi yang belum terselesaikan. Log masih mencatat beberapa spasi baris longgar (`underfull hbox`).
+
+## Sebelum pengumpulan
+
+- [ ] Pasang tujuh gambar sesuai [panduan gambar](../../../panduan-gambar.md), lakukan pemeriksaan visual diagnostik, lalu ulangi kompilasi dan tinjauan PDF karena ukuran gambar dapat mengubah pemenggalan halaman.
+- [ ] Konfirmasi definisi populasi dan sampel kepada dosen. Konfirmasi cara perekrutan dengan tim sebelum menyatakan `convenience sampling` sebagai prosedur yang terdokumentasi. Jika tersedia, tambahkan bukti formulir yang telah dibersihkan dari identitas serta rincian penyebaran yang dapat diverifikasi. Rekap yang ada mendukung pemeriksaan internal, sedangkan konfirmasi asal pengisian dan dokumentasi lapangan bergantung pada tim.
+- [ ] Verifikasi skenario 14 jam/7 hari bersama kelompok. Jika dosen menetapkan acuan lain atau meminta metode uji tertentu, perbarui perhitungan, tabel, narasi, dan panduan titik kritis.
+- [ ] Siapkan slide dan ZIP sesuai spesifikasi setelah gambar dan pemeriksaan akhir selesai. Nama ZIP adalah `Tugas-Besar-Probstat-[Kelas - Kelompok].zip`. Isinya `Laporan-Tubes-Probstat-[Kelas - Kelompok].pdf` dan `Slide-Probstat-[Kelas - Kelompok].pdf`. Tenggat yang tercantum adalah 11 Desember 2026 pukul 23.59 WIB.

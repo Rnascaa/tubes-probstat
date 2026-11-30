@@ -1,0 +1,99 @@
+\documentclass[12pt,a4paper]{report}
+
+\usepackage{amsmath,amssymb}
+\usepackage{config}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+
+\renewcommand{\theequation}{\arabic{chapter}.\arabic{equation}}
+
+\renewcommand{\listtablename}{DAFTAR TABEL}
+\renewcommand{\listfigurename}{DAFTAR GAMBAR}
+\renewcommand{\cftdotsep}{0.25}
+
+% Daftar tabel dan gambar memakai format judul daftar isi.
+\makeatletter
+\renewcommand{\@cftmakelottitle}{%
+  \begingroup
+  \let\contentsname\listtablename
+  \@cftmaketoctitle
+  \endgroup
+}
+\renewcommand{\@cftmakeloftitle}{%
+  \begingroup
+  \let\contentsname\listfigurename
+  \@cftmaketoctitle
+  \endgroup
+}
+\makeatother
+
+\addbibresource{referensi.bib}
+
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\AtBeginEnvironment{longtable}{%
+  \renewcommand{\arraystretch}{1.22}%
+  \setlength{\tabcolsep}{5pt}%
+}
+
+\renewcommand{\thetable}{\arabic{chapter}.\arabic{table}}
+\captionsetup[table]{
+  justification=raggedright,
+  singlelinecheck=false,
+  labelsep=space
+}
+
+\renewcommand{\thefigure}{\arabic{chapter}.\arabic{figure}}
+\captionsetup[figure]{
+  justification=centering,
+  singlelinecheck=false,
+  labelsep=space
+}
+
+\input{identitas}
+
+\begin{document}
+
+% Halaman awal.
+\hypersetup{pageanchor=false}
+\input{cover}
+\hypersetup{pageanchor=true}
+
+\pagenumbering{roman}
+\setcounter{page}{2}
+\input{kata_pengantar}
+
+\clearpage
+\addcontentsline{toc}{chapter}{DAFTAR ISI}
+\begingroup
+\normalsize
+\tableofcontents
+\endgroup
+
+\clearpage
+\addcontentsline{toc}{chapter}{\listtablename}
+\begingroup
+\renewcommand{\addvspace}[1]{}
+\listoftables
+\endgroup
+
+\clearpage
+\addcontentsline{toc}{chapter}{\listfigurename}
+\begingroup
+\renewcommand{\addvspace}[1]{}
+\listoffigures
+\endgroup
+
+\clearpage
+% Isi laporan.
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\addtocontents{toc}{\protect\addvspace{\baselineskip}}
+\input{isi}
+
+\end{document}

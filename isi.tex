@@ -1,0 +1,756 @@
+
+% Bab I: Pendahuluan.
+\chapter{PENDAHULUAN}
+
+\section{Latar Belakang}
+\noindent\textit{[Petunjuk Pengisian: Jelaskan fenomena nyata yang melatarbelakangi pemilihan topik penelitian. Uraikan mengapa variabel X dan variabel Y dipilih, hubungan kausalitas atau asosiatif yang logis antara keduanya, serta relevansinya dengan bidang rekayasa/teknologi informasi. Sesuai spesifikasi, data yang digunakan harus berupa data riil berukuran minimal 50 sampel numerik dan bukan merupakan data acak/generate.]}
+
+Bermain game dan belajar mandiri merupakan dua aktivitas yang dapat menjadi bagian dari keseharian mahasiswa. Penelitian ini mengkaji hubungan durasi bermain game dengan waktu belajar mandiri, yaitu waktu belajar di luar kegiatan perkuliahan terjadwal. Fokus penelitian adalah mengetahui apakah perbedaan durasi bermain game berkaitan dengan perbedaan waktu belajar mandiri serta apakah variasi waktu belajar tersebut berbeda antara kelompok mahasiswa berdasarkan durasi bermain game.
+
+Statistika inferensial memegang peranan krusial dalam menyediakan metode ilmiah untuk menganalisis data empiris, menguji dugaan teoritis, dan menarik kesimpulan yang dapat digeneralisasi ke tingkat populasi. Hubungan antara variabel independen $X$ (\NamaVariabelX) dan variabel dependen $Y$ (\NamaVariabelY) memerlukan kajian terstruktur melalui tahapan pengumpulan data nyata, analisis statistik deskriptif, penaksiran parameter populasi, pengujian hipotesis rata-rata, uji perbandingan variansi antar kelompok melalui distribusi F, hingga pemodelan regresi linier sederhana.
+
+Berdasarkan ketentuan Tugas Besar mata kuliah \MataKuliah\ Institut Teknologi Sumatera, penelitian ini dilakukan secara empiris dengan menghimpun data riil minimal 50 sampel mahasiswa. Melalui analisis statistik yang komprehensif, diharapkan diperoleh gambaran objektif mengenai sebaran data, estimasi parameter populasi, signifikansi perbedaan variansi kelompok, serta model hubungan fungsional antara variabel $X$ dan variabel $Y$.
+
+\section{Rumusan Masalah}
+Berdasarkan latar belakang yang telah diuraikan, rumusan masalah dalam tugas besar ini adalah sebagai berikut:
+\begin{enumerate}
+  \item Bagaimana karakteristik statistik deskriptif dari data sampel variabel $X$ (\NamaVariabelX) dan variabel $Y$ (\NamaVariabelY), serta bagaimana hasil estimasi parameter rata-rata ($\mu$) dan variansi ($\sigma^2$) populasi pada tingkat kepercayaan $90\%$ dan $95\%$?
+  \item Bagaimana hasil pengujian hipotesis statistik satu arah dan dua arah terhadap rata-rata populasi pada tingkat kepercayaan $90\%$, $95\%$, dan $99\%$?
+  \item Apakah terdapat perbedaan variansi yang signifikan pada variabel $Y$ antar dua kelompok data yang diklasifikasikan berdasarkan variabel $X$ menggunakan uji validasi distribusi F pada taraf signifikansi $\alpha = 0{,}05$ dan $\alpha = 0{,}01$?
+  \item Bagaimana bentuk model persamaan regresi linier sederhana $\hat{Y} = a + bX$, kekuatan korelasi ($r$), koefisien determinasi ($R^2$), signifikansi pengaruh $X$ terhadap $Y$ melalui uji-t, serta hasil prediksi interpolasi dan ekstrapolasinya?
+  \item Bagaimana interpretasi terintegrasi dari seluruh metode statistika inferensial yang digunakan dalam menjelaskan fenomena hubungan antara variabel $X$ dan variabel $Y$?
+\end{enumerate}
+
+\section{Tujuan Penelitian}
+Berdasarkan rumusan masalah yang ditetapkan, tujuan dari penyusunan laporan tugas besar ini adalah:
+\begin{enumerate}
+  \item Menghitung nilai-nilai statistik deskriptif sampel (mean, variansi, standar deviasi, nilai minimum, dan nilai maksimum) serta menentukan estimasi interval parameter rata-rata dan variansi populasi pada tingkat kepercayaan $90\%$ dan $95\%$ beserta nilai galatnya ($e$).
+  \item Melakukan pengujian hipotesis statistik satu arah dan dua arah terhadap rata-rata populasi secara sistematis pada tingkat kepercayaan $90\%$, $95\%$, dan $99\%$.
+  \item Membandingkan variansi waktu belajar mandiri ($Y$) antara dua kelompok mahasiswa yang dibentuk berdasarkan durasi bermain game ($X$) menggunakan uji rasio variansi distribusi F pada titik kritis $f_{0{,}05}$ dan $f_{0{,}01}$.
+  \item Membangun model regresi linier sederhana, menghitung koefisien korelasi dan determinasi, menguji signifikansi pengaruh variabel $X$ terhadap variabel $Y$ melalui uji-t pada tingkat kepercayaan $95\%$, serta mendemonstrasikan prediksi interpolasi dan ekstrapolasi.
+  \item Menyusun sintesis interpretasi terintegrasi yang menghubungkan seluruh hasil metode analisis statistik guna menarik kesimpulan ilmiah yang koheren dan komprehensif.
+\end{enumerate}
+
+
+\addtocontents{toc}{\protect\addvspace{\baselineskip}}
+% Bab II: Metodologi.
+\chapter{METODOLOGI}
+
+\section{Data dan Variabel}
+
+\subsection{Identifikasi dan Definisi Operasional Variabel}
+\noindent\textit{[Petunjuk Pengisian: Jelaskan secara spesifik variabel X (independent) dan variabel Y (dependent), satuan data yang digunakan, alasan pemilihan variabel, serta hubungan logis kausalitas di antara keduanya.]}
+
+Penelitian ini menggunakan dua variabel kuantitatif bertipe data numerik yang saling berhubungan, yaitu:
+\begin{enumerate}
+  \item \textbf{Variabel Bebas / Independen ($X$): \NamaVariabelX}
+  \begin{itemize}
+    \item \textbf{Definisi Operasional:} Rata-rata durasi bermain game digital per hari melalui ponsel, komputer, atau konsol selama tujuh hari terakhir. Nilainya dihitung dari total jam bermain game selama periode tersebut dibagi tujuh, termasuk hari tanpa bermain game.
+    \item \textbf{Satuan Data:} \SatuanVariabelX.
+    \item \textbf{Skala Pengukuran:} Skala Rasio (data numerik kontinu).
+  \end{itemize}
+  \item \textbf{Variabel Terikat / Dependen ($Y$): \NamaVariabelY}
+  \begin{itemize}
+    \item \textbf{Definisi Operasional:} Rata-rata durasi belajar mandiri per hari di luar perkuliahan terjadwal selama tujuh hari terakhir, meliputi membaca materi, mengulang pelajaran, mengerjakan tugas, dan latihan soal. Nilainya dihitung dari total jam belajar mandiri selama periode tersebut dibagi tujuh, termasuk hari tanpa belajar mandiri. Waktu yang bersamaan dengan bermain game tidak dihitung sebagai waktu belajar mandiri.
+    \item \textbf{Satuan Data:} \SatuanVariabelY.
+    \item \textbf{Skala Pengukuran:} Skala Rasio (data numerik kontinu).
+  \end{itemize}
+\end{enumerate}
+
+Penelitian ini menguji dugaan bahwa durasi bermain game berkaitan dengan alokasi waktu belajar mandiri karena kedua aktivitas menggunakan waktu yang tersedia dalam satu hari. Arah dan kekuatan hubungan ditentukan berdasarkan data, tanpa mengasumsikan bahwa mahasiswa yang lebih lama bermain game selalu memiliki waktu belajar lebih sedikit. Istilah pengaruh dalam judul dioperasionalkan sebagai hubungan statistik melalui regresi linier sederhana. Data survei observasional tidak cukup untuk menyimpulkan hubungan sebab akibat karena faktor lain, seperti beban kuliah, jadwal kegiatan, dan kebiasaan belajar, dapat turut berkaitan dengan waktu belajar mandiri.
+
+\subsection{Populasi, Sampel, dan Prosedur Pengumpulan Data}
+Sesuai dengan ketentuan umum tugas besar, data yang digunakan memenuhi kriteria berikut:
+\begin{itemize}
+  \item \textbf{Populasi:} Mahasiswa Institut Teknologi Sumatera aktif angkatan 2024--2026.
+  \item \textbf{Sampel:} Sampel berukuran $n = 50$ responden (atau lebih) yang diambil dari populasi sasaran dengan kriteria inklusi telah memastikan definisi populasi dan sampel dengan dosen pengampu kelas.
+  \item \textbf{Sifat Data:} Merupakan data nyata empiris (\textit{real-world data}), bukan hasil pembangkitan data sintetis (\textit{generated/random}).
+  \item \textbf{Teknik Pengumpulan Data:} Pengumpulan data dilakukan melalui penyebaran kuesioner daring (\textit{Google Form}) secara terstruktur dan observasi riil pada periode November 2026.
+\end{itemize}
+
+\section{Metode Analisis}
+Metode analisis data mencakup empat pembahasan utama sesuai spesifikasi tugas besar, yaitu:
+
+\subsection{Statistika Deskriptif dan Penaksiran Parameter}
+Statistika deskriptif digunakan untuk menggambarkan karakteristik distribusi sampel. Parameter sampel dihitung dengan rumus:
+\begin{align}
+  \bar{x} &= \frac{1}{n} \sum_{i=1}^n x_i \label{eq:mean} \\
+  s^2 &= \frac{1}{n-1} \sum_{i=1}^n (x_i - \bar{x})^2 \label{eq:variansi} \\
+  s &= \sqrt{s^2} \label{eq:stdev}
+\end{align}
+
+Penaksiran parameter populasi dilakukan untuk rata-rata ($\mu$) dan variansi ($\sigma^2$) pada tingkat kepercayaan $1 - \alpha = 90\%$ dan $95\%$ \parencite{walpole2016probability}:
+\begin{enumerate}
+  \item \textbf{Estimasi Interval Rata-Rata ($\mu$):}
+  Untuk ukuran sampel $n \ge 30$, dengan mengaplikasikan Teorema Limit Pusat, interval kepercayaan rata-rata populasi dirumuskan:
+  \begin{equation}
+    \bar{x} - z_{\alpha/2} \frac{s}{\sqrt{n}} < \mu < \bar{x} + z_{\alpha/2} \frac{s}{\sqrt{n}}
+  \end{equation}
+  dengan galat estimasi (\textit{margin of error}):
+  \begin{equation}
+    e = z_{\alpha/2} \frac{s}{\sqrt{n}}
+  \end{equation}
+  \item \textbf{Estimasi Interval Variansi ($\sigma^2$):}
+  Interval kepercayaan untuk variansi populasi ditentukan menggunakan distribusi Chi-Square ($\chi^2$) dengan derajat kebebasan $v = n - 1$:
+  \begin{equation}
+    \frac{(n-1)s^2}{\chi^2_{\alpha/2, \, n-1}} < \sigma^2 < \frac{(n-1)s^2}{\chi^2_{1-\alpha/2, \, n-1}}
+  \end{equation}
+\end{enumerate}
+
+\subsection{Pengujian Hipotesis Statistik Satu Arah dan Dua Arah}
+Pengujian hipotesis dilakukan terhadap nilai rata-rata populasi ($\mu$) dengan membandingkannya terhadap nilai acuan $\mu_0$ yang relevan. Pengujian dilakukan pada tiga tingkat kepercayaan: $90\%$ ($\alpha = 0{,}10$), $95\%$ ($\alpha = 0{,}05$), dan $99\%$ ($\alpha = 0{,}01$) melalui prosedur lima langkah baku:
+\begin{enumerate}
+  \item \textbf{Perumusan Hipotesis:}
+  \begin{itemize}
+    \item \textit{Uji Dua Arah:} $H_0: \mu = \mu_0$ melawan $H_1: \mu \neq \mu_0$.
+    \item \textit{Uji Satu Arah (Sisi Kanan):} $H_0: \mu \le \mu_0$ melawan $H_1: \mu > \mu_0$.
+    \item \textit{Uji Satu Arah (Sisi Kiri):} $H_0: \mu \ge \mu_0$ melawan $H_1: \mu < \mu_0$.
+  \end{itemize}
+  \item \textbf{Penetapan Taraf Signifikansi:} $\alpha = 0{,}10$; $\alpha = 0{,}05$; dan $\alpha = 0{,}01$.
+  \item \textbf{Penentuan Statistik Uji:}
+  \begin{equation}
+    z_{\text{hitung}} = \frac{\bar{x} - \mu_0}{s / \sqrt{n}}
+  \end{equation}
+  \item \textbf{Penetapan Daerah Kritis / Penolakan $H_0$:}
+  \begin{itemize}
+    \item Dua Arah: Tolak $H_0$ jika $|z_{\text{hitung}}| > z_{\alpha/2}$.
+    \item Satu Arah Kanan: Tolak $H_0$ jika $z_{\text{hitung}} > z_\alpha$.
+    \item Satu Arah Kiri: Tolak $H_0$ jika $z_{\text{hitung}} < -z_\alpha$.
+  \end{itemize}
+  \item \textbf{Pengambilan Keputusan dan Kesimpulan:} Menentukan apakah hipotesis nol ditolak atau gagal ditolak pada masing-masing taraf signifikansi.
+\end{enumerate}
+
+\subsection{Uji Validasi Perbedaan Variansi Dua Kelompok Data (Distribusi F)}
+Untuk menguji perbedaan variansi variabel $Y$ antar kelompok, sampel dipartisi menjadi dua kelompok data berdasarkan nilai variabel $X$ secara logis (misalnya berdasarkan nilai median atau ambang batas tertentu). Pembagian ini bersifat \textit{mutually exclusive} (kedua kelompok tidak memiliki irisan elemen sampel).
+
+Variansi yang dibandingkan dalam uji ini adalah variansi variabel $Y$ pada Kelompok 1 ($s_1^2$) dan Kelompok 2 ($s_2^2$). Hipotesis statistik dinyatakan sebagai:
+\begin{equation}
+  H_0: \sigma_1^2 = \sigma_2^2 \quad \text{melawan} \quad H_1: \sigma_1^2 \neq \sigma_2^2
+\end{equation}
+Statistik uji rasio variansi dihitung melalui rumus:
+\begin{equation}
+  F_{\text{hitung}} = \frac{s_1^2}{s_2^2} \quad (\text{dengan ketentuan } s_1^2 \ge s_2^2)
+\end{equation}
+dengan derajat kebebasan $v_1 = n_1 - 1$ dan $v_2 = n_2 - 1$. Uji rasio variansi dievaluasi pada titik kritis $f_{0{,}05}$ dan $f_{0{,}01}$ dari tabel distribusi F \parencite{montgomery2018applied}.
+
+\subsection{Pemodelan Regresi Linier Sederhana dan Uji-T Pengaruh X pada Y}
+Model regresi linier sederhana menyatakan hubungan deterministik dan stokastik antara variabel $X$ dan $Y$ dalam bentuk persamaan \parencite{ross2020introduction}:
+\begin{equation}
+  \hat{Y} = a + bX
+\end{equation}
+Konstanta intersep $a$ dan koefisien kemiringan (\textit{slope}) $b$ dihitung menggunakan metode kuadrat terkecil (\textit{ordinary least squares}):
+\begin{align}
+  b &= \frac{n \sum X_i Y_i - \left(\sum X_i\right)\left(\sum Y_i\right)}{n \sum X_i^2 - \left(\sum X_i\right)^2} \label{eq:slope} \\
+  a &= \bar{Y} - b\bar{X} \label{eq:intercept}
+\end{align}
+
+Keeratan dan kontribusi hubungan kedua variabel diukur menggunakan:
+\begin{enumerate}
+  \item \textbf{Koefisien Korelasi Pearson ($r$):}
+  \begin{equation}
+    r = \frac{n \sum X_i Y_i - \left(\sum X_i\right)\left(\sum Y_i\right)}{\sqrt{\left[n \sum X_i^2 - \left(\sum X_i\right)^2\right] \left[n \sum Y_i^2 - \left(\sum Y_i\right)^2\right]}}
+  \end{equation}
+  \item \textbf{Koefisien Determinasi ($R^2$):} $R^2 = r^2$, yang menyatakan proporsi variabilitas variabel $Y$ yang dapat dijelaskan secara linier oleh variabel $X$.
+  \item \textbf{Uji-T Signifikansi Pengaruh $X$ terhadap $Y$ ($\alpha = 0{,}05$):}
+  \begin{equation}
+    t_{\text{hitung}} = \frac{b}{s_b}, \quad s_b = \frac{s_{y.x}}{\sqrt{\sum (X_i - \bar{X})^2}}
+  \end{equation}
+  \item \textbf{Prediksi Interpolasi dan Ekstrapolasi:} Prediksi nilai $\hat{Y}$ dilakukan untuk nilai $X$ di dalam rentang sampel (interpolasi) dan nilai $X$ di luar rentang sampel (ekstrapolasi).
+\end{enumerate}
+
+
+\addtocontents{toc}{\protect\addvspace{\baselineskip}}
+% Bab III: Hasil dan pembahasan.
+\chapter{HASIL DAN PEMBAHASAN}
+
+\section{Statistik Deskriptif dan Penaksiran Parameter}
+
+\subsection{Deskripsi Awal Data Sampel}
+\noindent\textit{[Petunjuk Pengisian: Tampilkan ringkasan statistik deskriptif dari minimal 50 data riil yang telah dikumpulkan. Uraikan nilai minimum, maksimum, rentang, mean, variansi, standar deviasi, pola sebaran, dan dugaan awal hubungan antara X dan Y.]}
+
+Data yang dikumpulkan berjumlah $n = 50$ sampel data riil. Tabel \ref{tab:deskriptif} menyajikan ringkasan parameter statistik deskriptif untuk variabel $X$ (\NamaVariabelX) dan variabel $Y$ (\NamaVariabelY).
+
+\begin{table}[H]
+  \centering
+  \caption{Ringkasan Statistik Deskriptif Sampel Data}
+  \label{tab:deskriptif}
+  \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+    \hline
+    \textbf{Parameter Statistik} & \textbf{Variabel $X$ (\NamaVariabelX)} & \textbf{Variabel $Y$ (\NamaVariabelY)} \\
+    \hline
+    Jumlah Sampel ($n$)       & 50 & 50 \\
+  \hline
+    Nilai Minimum ($x_{\min}, y_{\min}$) & [Placeholder Nilai Min X] & [Placeholder Nilai Min Y] \\
+  \hline
+    Nilai Maksimum ($x_{\max}, y_{\max}$) & [Placeholder Nilai Max X] & [Placeholder Nilai Max Y] \\
+  \hline
+    Rentang Data (\textit{Range})    & [Placeholder Range X] & [Placeholder Range Y] \\
+  \hline
+    Rata-rata (\textit{Mean}, $\bar{x}, \bar{y}$) & [Placeholder Mean X] & [Placeholder Mean Y] \\
+  \hline
+    Variansi Sampel ($s_x^2, s_y^2$) & [Placeholder Var X] & [Placeholder Var Y] \\
+  \hline
+    Standar Deviasi ($s_x, s_y$) & [Placeholder StDev X] & [Placeholder StDev Y] \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+Berdasarkan Tabel \ref{tab:deskriptif}, nilai rata-rata variabel $X$ adalah [Nilai Mean X] \SatuanVariabelX\ dengan standar deviasi [Nilai StDev X], sedangkan variabel $Y$ memiliki rata-rata [Nilai Mean Y] \SatuanVariabelY\ dengan standar deviasi [Nilai StDev Y]. Sebaran frekuensi data sampel divisualisasikan dalam bentuk histogram pada Gambar \ref{fig:histogram_x} dan Gambar \ref{fig:histogram_y}.
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox[c][5.5cm][c]{0.85\textwidth}{\centering \textbf{[PLACEHOLDER GRAFIK HISTOGRAM VARIABEL X]}\\[0.3cm]
+  \textit{Gantilah kotak ini dengan grafik histogram empiris variabel X (\NamaVariabelX).}\\[0.2cm]
+  \small Contoh perintah: \texttt{\textbackslash includegraphics[width=0.8\textbackslash textwidth]\{histogram\_x.png\}}}}
+  \caption{Histogram Distribusi Frekuensi Sampel Variabel $X$ (\NamaVariabelX)}
+  \label{fig:histogram_x}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox[c][5.5cm][c]{0.85\textwidth}{\centering \textbf{[PLACEHOLDER GRAFIK HISTOGRAM VARIABEL Y]}\\[0.3cm]
+  \textit{Gantilah kotak ini dengan grafik histogram empiris variabel Y (\NamaVariabelY).}\\[0.2cm]
+  \small Contoh perintah: \texttt{\textbackslash includegraphics[width=0.8\textbackslash textwidth]\{histogram\_y.png\}}}}
+  \caption{Histogram Distribusi Frekuensi Sampel Variabel $Y$ (\NamaVariabelY)}
+  \label{fig:histogram_y}
+\end{figure}
+
+Dugaan awal menunjukkan adanya kecenderungan hubungan antara variabel $X$ dan variabel $Y$, di mana perubahan nilai pada \NamaVariabelX\ berimplikasi pada pola capaian \NamaVariabelY.
+
+\subsection{Penaksiran Parameter Rata-Rata ($\mu$) dan Variansi ($\sigma^2$) Populasi}
+Langkah-langkah estimasi interval parameter populasi dilakukan sebagai berikut:
+
+\begin{enumerate}
+  \item \textbf{Estimasi Parameter Rata-Rata Populasi ($\mu$):}
+  \begin{itemize}
+    \item \textit{Tingkat Kepercayaan $90\%$ ($\alpha = 0{,}10 \rightarrow z_{0{,}05} = 1{,}645$):}
+    \begin{align*}
+      e_{90\%} &= z_{0{,}05} \times \frac{s}{\sqrt{n}} = 1{,}645 \times \frac{[s]}{\sqrt{50}} = [e_{90}] \\
+      \text{Interval:} &\quad [\bar{x} - e_{90}] < \mu < [\bar{x} + e_{90}]
+    \end{align*}
+    \item \textit{Tingkat Kepercayaan $95\%$ ($\alpha = 0{,}05 \rightarrow z_{0{,}025} = 1{,}96$):}
+    \begin{align*}
+      e_{95\%} &= z_{0{,}025} \times \frac{s}{\sqrt{n}} = 1{,}96 \times \frac{[s]}{\sqrt{50}} = [e_{95}] \\
+      \text{Interval:} &\quad [\bar{x} - e_{95}] < \mu < [\bar{x} + e_{95}]
+    \end{align*}
+  \end{itemize}
+
+  \item \textbf{Estimasi Parameter Variansi Populasi ($\sigma^2$):}
+  Dengan derajat kebebasan $v = n - 1 = 49$:
+  \begin{itemize}
+    \item \textit{Tingkat Kepercayaan $90\%$ ($\chi^2_{0{,}05; \, 49} = [\text{nilai}]$, $\chi^2_{0{,}95; \, 49} = [\text{nilai}]$):}
+    \begin{equation*}
+      \frac{49 \times s^2}{\chi^2_{0{,}05; \, 49}} < \sigma^2 < \frac{49 \times s^2}{\chi^2_{0{,}95; \, 49}}
+    \end{equation*}
+    \item \textit{Tingkat Kepercayaan $95\%$ ($\chi^2_{0{,}025; \, 49} = [\text{nilai}]$, $\chi^2_{0{,}975; \, 49} = [\text{nilai}]$):}
+    \begin{equation*}
+      \frac{49 \times s^2}{\chi^2_{0{,}025; \, 49}} < \sigma^2 < \frac{49 \times s^2}{\chi^2_{0{,}975; \, 49}}
+    \end{equation*}
+  \end{itemize}
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox[c][5.5cm][c]{0.85\textwidth}{\centering \textbf{[PLACEHOLDER KURVA ESTIMASI NORMAL DAN CHI-SQUARE]}\\[0.3cm]
+  \textit{Gantilah kotak ini dengan visualisasi grafik distribusi normal (estimasi ekspektasi) dan Chi-Square (estimasi variansi).}\\[0.2cm]
+  \small Berikan posisi-posisi variabel batas kritis dan titik estimasi sampel yang relevan.}}
+  \caption{Visualisasi Distribusi Normal (Estimasi Rata-rata) dan Distribusi Chi-Square (Estimasi Variansi)}
+  \label{fig:distribusi_normal_chi}
+\end{figure}
+
+\subsection{Interpretasi Hasil Penaksiran Parameter}
+\noindent\textit{[Petunjuk Pengisian: Jelaskan makna dari interval kepercayaan yang diperoleh. Paparkan bahwa dengan tingkat keyakinan 90\% dan 95\%, parameter rata-rata populasi berada pada rentang tersebut, serta interpretasikan nilai galat e.]}
+
+
+\section{Pengujian Hipotesis}
+Pengujian hipotesis dilakukan terhadap nilai rata-rata populasi berdasarkan hasil penaksiran pada Subbab 3.1. Nilai acuan hipotesis ditetapkan sebesar $\mu_0 = [\text{Nilai Acuan } \mu_0]$ dengan rata-rata sampel $\bar{x} = [\bar{x}]$ dan standar deviasi $s = [s]$.
+
+\subsection{Pengujian Hipotesis Dua Arah ($H_0: \mu = \mu_0$ vs $H_1: \mu \neq \mu_0$)}
+\begin{enumerate}
+  \item \textbf{Formulasi Hipotesis:}
+  \begin{align*}
+    H_0 &: \mu = \mu_0 \quad (\text{Rata-rata populasi sama dengan } \mu_0) \\
+    H_1 &: \mu \neq \mu_0 \quad (\text{Rata-rata populasi tidak sama dengan } \mu_0)
+  \end{align*}
+  \item \textbf{Statistik Uji:}
+  \begin{equation*}
+    z_{\text{hitung}} = \frac{\bar{x} - \mu_0}{s / \sqrt{n}} = \frac{[\bar{x}] - [\mu_0]}{[s] / \sqrt{50}} = [z_{\text{hitung}}]
+  \end{equation*}
+  \item \textbf{Tabel Keputusan Uji Dua Arah:}
+  Tabel \ref{tab:uji_dua_arah} merangkum perbandingan nilai kritis dan keputusan uji untuk ketiga tingkat kepercayaan.
+\end{enumerate}
+
+\begin{table}[H]
+  \centering
+  \caption{Hasil Pengujian Hipotesis Dua Arah pada Tingkat Kepercayaan $90\%$, $95\%$, dan $99\%$}
+  \label{tab:uji_dua_arah}
+  \begin{tabularx}{\linewidth}{|*{5}{>{\centering\arraybackslash}X|}}
+    \hline
+    \textbf{Tingkat Kepercayaan} & \textbf{Taraf $\alpha$} & \textbf{Nilai Kritis ($z_{\alpha/2}$)} & \textbf{$|z_{\text{hitung}}|$} & \textbf{Keputusan Uji} \\
+    \hline
+    $90\%$ & $0{,}10$ & $\pm 1{,}645$ & $[|z_{\text{hitung}}|]$ & [Tolak $H_0$ / Gagal Tolak $H_0$] \\
+  \hline
+    $95\%$ & $0{,}05$ & $\pm 1{,}960$ & $[|z_{\text{hitung}}|]$ & [Tolak $H_0$ / Gagal Tolak $H_0$] \\
+  \hline
+    $99\%$ & $0{,}01$ & $\pm 2{,}576$ & $[|z_{\text{hitung}}|]$ & [Tolak $H_0$ / Gagal Tolak $H_0$] \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsection{Pengujian Hipotesis Satu Arah Sisi Kanan ($H_0: \mu \le \mu_0$ vs $H_1: \mu > \mu_0$)}
+\begin{enumerate}
+  \item \textbf{Formulasi Hipotesis:}
+  \begin{align*}
+    H_0 &: \mu \le \mu_0 \\
+    H_1 &: \mu > \mu_0
+  \end{align*}
+  \item \textbf{Keputusan Uji:} Daerah kritis penolakan adalah $z_{\text{hitung}} > z_\alpha$. Hasil pengujian dirangkum pada Tabel \ref{tab:uji_satu_arah_kanan}.
+\end{enumerate}
+
+\begin{table}[H]
+  \centering
+  \caption{Hasil Pengujian Hipotesis Satu Arah Sisi Kanan}
+  \label{tab:uji_satu_arah_kanan}
+  \begin{tabularx}{\linewidth}{|*{5}{>{\centering\arraybackslash}X|}}
+    \hline
+    \textbf{Tingkat Kepercayaan} & \textbf{Taraf $\alpha$} & \textbf{Titik Kritis ($z_\alpha$)} & \textbf{$z_{\text{hitung}}$} & \textbf{Keputusan Uji} \\
+    \hline
+    $90\%$ & $0{,}10$ & $+1{,}282$ & $[z_{\text{hitung}}]$ & [Tolak $H_0$ / Gagal Tolak $H_0$] \\
+  \hline
+    $95\%$ & $0{,}05$ & $+1{,}645$ & $[z_{\text{hitung}}]$ & [Tolak $H_0$ / Gagal Tolak $H_0$] \\
+  \hline
+    $99\%$ & $0{,}01$ & $+2{,}326$ & $[z_{\text{hitung}}]$ & [Tolak $H_0$ / Gagal Tolak $H_0$] \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsection{Pengujian Hipotesis Satu Arah Sisi Kiri ($H_0: \mu \ge \mu_0$ vs $H_1: \mu < \mu_0$)}
+\begin{enumerate}
+  \item \textbf{Formulasi Hipotesis:}
+  \begin{align*}
+    H_0 &: \mu \ge \mu_0 \\
+    H_1 &: \mu < \mu_0
+  \end{align*}
+  \item \textbf{Keputusan Uji:} Daerah kritis penolakan adalah $z_{\text{hitung}} < -z_\alpha$. Hasil pengujian dirangkum pada Tabel \ref{tab:uji_satu_arah_kiri}.
+\end{enumerate}
+
+\begin{table}[H]
+  \centering
+  \caption{Hasil Pengujian Hipotesis Satu Arah Sisi Kiri}
+  \label{tab:uji_satu_arah_kiri}
+  \begin{tabularx}{\linewidth}{|*{5}{>{\centering\arraybackslash}X|}}
+    \hline
+    \textbf{Tingkat Kepercayaan} & \textbf{Taraf $\alpha$} & \textbf{Titik Kritis ($-z_\alpha$)} & \textbf{$z_{\text{hitung}}$} & \textbf{Keputusan Uji} \\
+    \hline
+    $90\%$ & $0{,}10$ & $-1{,}282$ & $[z_{\text{hitung}}]$ & [Tolak $H_0$ / Gagal Tolak $H_0$] \\
+  \hline
+    $95\%$ & $0{,}05$ & $-1{,}645$ & $[z_{\text{hitung}}]$ & [Tolak $H_0$ / Gagal Tolak $H_0$] \\
+  \hline
+    $99\%$ & $0{,}01$ & $-2{,}326$ & $[z_{\text{hitung}}]$ & [Tolak $H_0$ / Gagal Tolak $H_0$] \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsection{Interpretasi Hasil Pengujian Hipotesis}
+\noindent\textit{[Petunjuk Pengisian: Uraikan kesimpulan substantif dari hasil uji hipotesis. Jelaskan apakah data empiris mendukung atau menolak klaim nilai acuan $\mu_0$ dan konsistensinya di ketiga tingkat kepercayaan.]}
+
+
+\section{Pembagian Kelompok Data}
+\noindent\textit{[Petunjuk Pengisian: Data sampel dibagi menjadi dua kelompok berdasarkan nilai variabel X secara logis (misalnya X $\le$ Median sebagai Kelompok 1, dan X $>$ Median sebagai Kelompok 2). Pastikan kedua kelompok tidak memiliki elemen beririsan. Variabel X hanya digunakan untuk membentuk kelompok; variansi yang dibandingkan dalam Uji F adalah variabel Y pada masing-masing kelompok.]}
+
+Untuk melakukan uji perbandingan variansi, data sampel berukuran $n = 50$ dipartisi menjadi dua kelompok berdasarkan nilai variabel $X$ (\NamaVariabelX). Ambang batas pemisahan ditetapkan secara objektif berdasarkan nilai median ($X_{\text{median}} = [\text{Nilai Median}]$):
+\begin{itemize}
+  \item \textbf{Kelompok 1 (Rendah/Sedang):} Responden dengan nilai $X \le X_{\text{median}}$, terdiri dari $n_1 = [n_1]$ sampel.
+  \item \textbf{Kelompok 2 (Tinggi):} Responden dengan nilai $X > X_{\text{median}}$, terdiri dari $n_2 = [n_2]$ sampel.
+\end{itemize}
+
+Kedua sub-sampel bersifat saling asing (\textit{mutually exclusive}) sehingga tidak terdapat irisan data di antara keduanya ($n_1 + n_2 = 50$). Karakteristik variabel terikat $Y$ (\NamaVariabelY) pada masing-masing kelompok dirangkum pada Tabel \ref{tab:karakteristik_kelompok}.
+
+\begin{table}[H]
+  \centering
+  \caption{Karakteristik Variabel Terikat $Y$ pada Kedua Kelompok Data}
+  \label{tab:karakteristik_kelompok}
+  \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+    \hline
+    \textbf{Karakteristik Variabel $Y$} & \textbf{Kelompok 1 ($X \le \text{Threshold}$)} & \textbf{Kelompok 2 ($X > \text{Threshold}$)} \\
+    \hline
+    Jumlah Responden ($n_k$)      & $n_1 = [n_1]$ & $n_2 = [n_2]$ \\
+  \hline
+    Derajat Kebebasan ($df_k$)     & $df_1 = n_1 - 1 = [df_1]$ & $df_2 = n_2 - 1 = [df_2]$ \\
+  \hline
+    Rata-rata Sampel ($\bar{y}_k$)& $\bar{y}_1 = [\bar{y}_1]$ & $\bar{y}_2 = [\bar{y}_2]$ \\
+  \hline
+    Variansi Sampel ($s_k^2$)     & $s_1^2 = [s_1^2]$ & $s_2^2 = [s_2^2]$ \\
+  \hline
+    Standar Deviasi ($s_k$)       & $s_1 = [s_1]$     & $s_2 = [s_2]$ \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+
+\section{Uji Perbandingan Variansi (Distribusi F)}
+
+\subsection{Perumusan Hipotesis dan Statistik Uji}
+Uji validasi perbedaan variansi bertujuan untuk membuktikan apakah terdapat perbedaan variabilitas variabel $Y$ antar kedua kelompok data yang dibentuk oleh variabel $X$:
+\begin{align*}
+  H_0 &: \sigma_1^2 = \sigma_2^2 \quad (\text{Variansi } Y \text{ kedua kelompok homogen/tidak berbeda signifikan}) \\
+  H_1 &: \sigma_1^2 \neq \sigma_2^2 \quad (\text{Terdapat perbedaan variansi } Y \text{ yang signifikan antar kelompok})
+\end{align*}
+
+Statistik uji rasio variansi dihitung dengan menempatkan variansi yang lebih besar pada pembilang:
+\begin{equation}
+  F_{\text{hitung}} = \frac{s_1^2}{s_2^2} = \frac{[s_1^2]}{[s_2^2]} = [F_{\text{hitung}}]
+\end{equation}
+
+\subsection{Titik Kritis dan Keputusan Uji}
+Dengan derajat kebebasan pembilang $v_1 = [df_1]$ dan penyebut $v_2 = [df_2]$, nilai tabel distribusi F pada taraf signifikansi $\alpha = 0{,}05$ dan $\alpha = 0{,}01$ adalah:
+\begin{itemize}
+  \item $f_{0{,}05; \, v_1, v_2} = [f_{0{,}05}]$
+  \item $f_{0{,}01; \, v_1, v_2} = [f_{0{,}01}]$
+\end{itemize}
+
+Hasil pengujian rasio variansi dirangkum pada Tabel \ref{tab:uji_f}.
+
+\begin{table}[H]
+  \centering
+  \caption{Hasil Uji Perbandingan Variansi Menggunakan Distribusi F}
+  \label{tab:uji_f}
+  \begin{tabularx}{\linewidth}{|*{5}{>{\centering\arraybackslash}X|}}
+    \hline
+    \textbf{Taraf Signifikansi ($\alpha$)} & \textbf{$df_1, df_2$} & \textbf{Titik Kritis ($f_\alpha$)} & \textbf{$F_{\text{hitung}}$} & \textbf{Keputusan Uji} \\
+    \hline
+    $0{,}05$ & $([df_1], [df_2])$ & $[f_{0{,}05}]$ & $[F_{\text{hitung}}]$ & [Tolak $H_0$ / Gagal Tolak $H_0$] \\
+  \hline
+    $0{,}01$ & $([df_1], [df_2])$ & $[f_{0{,}01}]$ & $[F_{\text{hitung}}]$ & [Tolak $H_0$ / Gagal Tolak $H_0$] \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox[c][5.5cm][c]{0.85\textwidth}{\centering \textbf{[PLACEHOLDER GRAFIK KURVA DISTRIBUSI F]}\\[0.3cm]
+  \textit{Gantilah kotak ini dengan visualisasi grafik kurva distribusi F.}\\[0.2cm]
+  \small Tampilkan posisi nilai $F_{\text{hitung}}$ relatif terhadap titik kritis $f_{0{,}05}$ dan $f_{0{,}01}$ beserta daerah penolakan $H_0$.}}
+  \caption{Visualisasi Distribusi F dan Posisi Rasio Variansi Terhadap Titik Kritis $f_{0{,}05}$ dan $f_{0{,}01}$}
+  \label{fig:distribusi_f}
+\end{figure}
+
+\subsection{Interpretasi Hasil Uji Perbandingan Variansi}
+\noindent\textit{[Petunjuk Pengisian: Jelaskan kesimpulan statistik yang diambil. Apakah kelompok dengan nilai X tinggi memiliki kestabilan/variasi Y yang berbeda nyata dibandingkan kelompok bernilai X rendah.]}
+
+
+\section{Analisis Regresi Linier Sederhana}
+
+\subsection{Perhitungan Parameter Model Regresi}
+\noindent\textit{[Petunjuk Pengisian: Sajikan ringkasan tabel perhitungan kuadrat terkecil ($\sum X, \sum Y, \sum X^2, \sum Y^2, \sum XY$), lalu tentukan nilai konstanta a dan koefisien kemiringan b.]}
+
+Berdasarkan 50 data observasi pasangan $(X_i, Y_i)$, diperoleh hasil komputasi ringkasan berikut:
+\begin{align*}
+  n &= 50, \quad \sum X_i = [\sum X], \quad \sum Y_i = [\sum Y] \\
+  \sum X_i^2 &= [\sum X^2], \quad \sum Y_i^2 = [\sum Y^2], \quad \sum X_i Y_i = [\sum XY]
+\end{align*}
+
+Melalui rumus kuadrat terkecil, parameter model dihitung sebagai:
+\begin{align*}
+  b &= \frac{50([\sum XY]) - ([\sum X])([\sum Y])}{50([\sum X^2]) - ([\sum X])^2} = [b] \\
+  a &= \bar{Y} - b\bar{X} = [\bar{Y}] - [b][\bar{X}] = [a]
+\end{align*}
+Sehingga model persamaan regresi linier sederhana yang terbentuk adalah:
+\begin{equation}
+  \hat{Y} = [a] + [b]X
+\end{equation}
+
+\subsection{Koefisien Korelasi ($r$) dan Koefisien Determinasi ($R^2$)}
+Koefisien korelasi Pearson dan determinasi dihitung sebagai:
+\begin{align*}
+  r &= \frac{50([\sum XY]) - ([\sum X])([\sum Y])}{\sqrt{\left[50([\sum X^2]) - ([\sum X])^2\right] \left[50([\sum Y^2]) - ([\sum Y])^2\right]}} = [r] \\
+  R^2 &= r^2 = [R^2] = [R^2 \times 100]\%
+\end{align*}
+\noindent\textit{Interpretasi:} Nilai $r = [r]$ menunjukkan adanya korelasi yang [sangat kuat / sedang / lemah] dengan arah [positif / negatif]. Nilai $R^2 = [R^2 \times 100]\%$ mengindikasikan bahwa sebesar $[R^2 \times 100]\%$ variasi dalam variabel $Y$ dapat dijelaskan oleh model regresi linier variabel $X$, sedangkan sisanya dijelaskan oleh faktor lain di luar model.
+
+\subsection{Visualisasi Model Regresi}
+Gambar \ref{fig:scatter_regresi} menampilkan diagram pencar (\textit{scatter plot}) data observasi beserta garis estimasi regresi linier $\hat{Y} = [a] + [b]X$.
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox[c][6.0cm][c]{0.85\textwidth}{\centering \textbf{[PLACEHOLDER GRAFIK SCATTER PLOT DAN GARIS REGRESI]}\\[0.3cm]
+  \textit{Gantilah kotak ini dengan visualisasi scatter plot titik data $(X_i, Y_i)$ dan garis regresi linier.}\\[0.2cm]
+  \small Contoh perintah: \texttt{\textbackslash includegraphics[width=0.8\textbackslash textwidth]\{scatter\_regresi.png\}}}}
+  \caption{Scatter Plot Pasangan Data dan Garis Regresi Linier Sederhana}
+  \label{fig:scatter_regresi}
+\end{figure}
+
+\subsection{Demonstrasi Prediksi Interpolasi dan Ekstrapolasi}
+\noindent\textit{[Petunjuk Pengisian: Berikan contoh konkret prediksi nilai Y menggunakan model regresi yang terbentuk, baik di dalam rentang sampel (interpolasi) maupun di luar rentang sampel (ekstrapolasi), disertai pembahasannya.]}
+
+\begin{enumerate}
+  \item \textbf{Prediksi Interpolasi ($X_{\text{interpolasi}} = [X_{\text{int}}]$, berada dalam rentang $[x_{\min}, x_{\max}]$):}
+  \begin{equation*}
+    \hat{Y} = [a] + [b]([X_{\text{int}}]) = [\hat{Y}_{\text{int}}]
+  \end{equation*}
+  Prediksi interpolasi memiliki tingkat keandalan yang tinggi karena berada di dalam domain sebaran data empiris yang diamati.
+  \item \textbf{Prediksi Ekstrapolasi ($X_{\text{ekstrapolasi}} = [X_{\text{eks}}]$, berada di luar rentang $[x_{\min}, x_{\max}]$):}
+  \begin{equation*}
+    \hat{Y} = [a] + [b]([X_{\text{eks}}]) = [\hat{Y}_{\text{eks}}]
+  \end{equation*}
+  Prediksi ekstrapolasi memberikan estimasi tren untuk nilai di luar domain sampel, namun perlu diwaspadai karena mengasumsikan pola kelinieran tetap bertahan di luar rentang pengamatan.
+\end{enumerate}
+
+\subsection{Uji-T Pengaruh Signifikan Variabel X terhadap Y}
+Pengujian signifikansi koefisien regresi $b$ dilakukan pada taraf signifikansi $\alpha = 0{,}05$ ($95\%$ tingkat kepercayaan) dengan hipotesis:
+\begin{align*}
+  H_0 &: \beta = 0 \quad (\text{Variabel } X \text{ tidak berpengaruh signifikan terhadap variabel } Y) \\
+  H_1 &: \beta \neq 0 \quad (\text{Variabel } X \text{ berpengaruh signifikan terhadap variabel } Y)
+\end{align*}
+Dengan derajat kebebasan $df = n - 2 = 48$, diperoleh nilai tabel $t_{0{,}025; \, 48} = \pm 2{,}010$. Nilai statistik uji:
+\begin{equation*}
+  t_{\text{hitung}} = \frac{b}{s_b} = \frac{[b]}{[s_b]} = [t_{\text{hitung}}]
+\end{equation*}
+Karena $|t_{\text{hitung}}| = [|t_{\text{hitung}}|] > 2{,}010$, maka $H_0$ [Ditolak / Gagal Ditolak]. Dengan demikian, variabel $X$ (\NamaVariabelX) terbukti berpengaruh secara signifikan terhadap variabel $Y$ (\NamaVariabelY).
+
+
+\section{Analisis Hasil Terintegrasi}
+\noindent\textit{[Petunjuk Pengisian Sesuai Spek: Hubungkan statistika deskriptif, penaksiran parameter, uji hipotesis, uji distribusi F, dan analisis regresi linier sederhana secara menyeluruh. Pembahasan TIDAK BOLEH dilakukan secara terpisah, melainkan harus menunjukkan keterkaitan yang utuh antar seluruh metode analisis dalam menjawab permasalahan penelitian.]}
+
+Kajian terhadap data empiris pada penelitian ini memperlihatkan keselarasan temuan pada seluruh tahapan statistika inferensial:
+\begin{enumerate}
+  \item \textbf{Keterkaitan Deskriptif dan Penaksiran Parameter:} Nilai mean sampel $\bar{x} = [\bar{x}]$ dan $\bar{y} = [\bar{y}]$ mencerminkan pemusatan data yang konsisten dengan selang kepercayaan $90\%$ dan $95\%$, di mana nilai galat yang relatif kecil mengindikasikan presisi sampel yang representatif terhadap populasi mahasiswa.
+  \item \textbf{Konsistensi Uji Hipotesis Rata-rata dan Model Regresi:} Keputusan pada uji hipotesis rata-rata menegaskan posisi nilai acuan dalam populasi, yang kemudian terkonfirmasi melalui intersep dan kemiringan pada model regresi $\hat{Y} = [a] + [b]X$.
+  \item \textbf{Integrasi Uji Distribusi F dan Analisis Regresi:} Uji distribusi F membuktikan bahwa partisi data berdasarkan variabel $X$ menghasilkan karakteristik variansi variabel $Y$ yang [homogen / heterogen]. Hal ini memperkaya interpretasi regresi, karena variabilitas $Y$ tidak hanya dipengaruhi oleh nilai rata-rata $X$, tetapi juga oleh stabilitas kelompok data.
+  \item \textbf{Sintesis Keseluruhan:} Koefisien korelasi $r = [r]$ dan signifikansi uji-t ($p < 0{,}05$) secara bersama-sama mengukuhkan bahwa \NamaVariabelX\ memiliki pengaruh nyata terhadap \NamaVariabelY, dengan arah hubungan yang logis dan dapat diprediksi secara matematis.
+\end{enumerate}
+
+
+\addtocontents{toc}{\protect\addvspace{\baselineskip}}
+% Bab IV: Kesimpulan.
+\chapter{KESIMPULAN}
+
+\section{Kesimpulan}
+\noindent\textit{[Petunjuk Pengisian Sesuai Spek: Kesimpulan merupakan jawaban lugas dan sistematis dari rumusan permasalahan yang telah dibuat pada BAB I.]}
+
+Berdasarkan hasil analisis data dan pembahasan yang telah dilakukan, dapat ditarik kesimpulan sebagai berikut:
+\begin{enumerate}
+  \item Karakteristik statistik deskriptif menunjukkan nilai rata-rata variabel $X$ sebesar $[\bar{x}]$ \SatuanVariabelX\ dan variabel $Y$ sebesar $[\bar{y}]$ \SatuanVariabelY. Estimasi interval parameter rata-rata populasi pada tingkat kepercayaan $95\%$ berada pada rentang $[\text{Batas Bawah}_\mu, \text{Batas Atas}_\mu]$, sedangkan variansi populasi berada pada rentang $[\text{Batas Bawah}_{\sigma^2}, \text{Batas Atas}_{\sigma^2}]$.
+  \item Pengujian hipotesis statistik satu arah dan dua arah terhadap nilai rata-rata populasi menunjukkan bahwa hipotesis nol ($H_0$) [ditolak / gagal ditolak] pada tingkat kepercayaan $90\%$, $95\%$, dan $99\%$, yang membuktikan kesesuaian data empiris dengan acuan teoritis.
+  \item Uji validasi perbedaan variansi dengan distribusi F menghasilkan nilai $F_{\text{hitung}} = [F_{\text{hitung}}]$. Dibandingkan dengan nilai kritis $f_{0{,}05} = [f_{0{,}05}]$ dan $f_{0{,}01} = [f_{0{,}01}]$, disimpulkan bahwa variansi variabel $Y$ antar kedua kelompok data variabel $X$ [tidak berbeda signifikan / berbeda signifikan secara nyata].
+  \item Model regresi linier sederhana yang terbentuk adalah $\hat{Y} = [a] + [b]X$ dengan koefisien korelasi $r = [r]$ dan koefisien determinasi $R^2 = [R^2 \times 100]\%$. Uji-T membuktikan bahwa variabel $X$ berpengaruh secara signifikan terhadap variabel $Y$ pada taraf signifikansi $5\%$. Model ini valid untuk digunakan dalam estimasi prediksi interpolasi dan ekstrapolasi.
+  \item Secara terintegrasi, seluruh metode analisis statistik mengonfirmasi keterikatan substantif antara variabel $X$ dan $Y$, memberikan landasan empiris yang kuat untuk rekomendasi kebijakan dan pengelolaan aktivitas mahasiswa.
+\end{enumerate}
+
+\section{Saran}
+Berdasarkan keterbatasan dan temuan dalam penelitian ini, disarankan beberapa hal berikut:
+\begin{enumerate}
+  \item \textbf{Bagi Mahasiswa/Responden:} Disarankan untuk mengoptimalkan manajemen \NamaVariabelX\ agar dapat meningkatkan capaian \NamaVariabelY\ secara optimal.
+  \item \textbf{Bagi Penelitian Lanjutan:} Penelitian selanjutnya disarankan untuk memperluas ukuran sampel di atas 100 responden serta menambahkan variabel kontrol atau menggunakan analisis regresi berganda guna menangkap faktor-faktor lain yang memengaruhi variabel terikat.
+\end{enumerate}
+
+
+\clearpage
+\begingroup
+\setlength{\bibitemsep}{\baselineskip}
+\addtocontents{toc}{\protect\addvspace{\baselineskip}}
+\printbibliography[heading=bibintoc,title={DAFTAR PUSTAKA}]
+\endgroup
+
+
+\clearpage
+% Lampiran.
+\chapter*{LAMPIRAN}
+\addcontentsline{toc}{chapter}{LAMPIRAN}
+
+\section*{Lampiran 1. Tabel Data Sampel Mentah Penelitian ($n \ge 50$)}
+\noindent\textit{[Petunjuk Pengisian: Tampilkan data mentah 50 sampel lengkap, rapi, dan konsisten dalam format tabel. Sesuai spesifikasi, data harus berupa data nyata dan memuat pembagian kelompok data.]}
+
+\begin{longtable}{|C{\dimexpr0.08\linewidth-2\tabcolsep-1.25\arrayrulewidth\relax}|C{\dimexpr0.34\linewidth-2\tabcolsep-1.25\arrayrulewidth\relax}|C{\dimexpr0.34\linewidth-2\tabcolsep-1.25\arrayrulewidth\relax}|C{\dimexpr0.24\linewidth-2\tabcolsep-1.25\arrayrulewidth\relax}|}
+  \caption{Data Mentah Sampel Penelitian Variabel $X$, Variabel $Y$, dan Pengelompokan Data} \label{tab:data_mentah} \\
+  \hline
+  \textbf{No.} & \textbf{Variabel $X$ (\NamaVariabelX)} & \textbf{Variabel $Y$ (\NamaVariabelY)} & \textbf{Kelompok Data} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{No.} & \textbf{Variabel $X$ (\NamaVariabelX)} & \textbf{Variabel $Y$ (\NamaVariabelY)} & \textbf{Kelompok Data} \\
+  \hline
+  \endhead
+  \endfoot
+  1  & [Nilai X1]  & [Nilai Y1]  & Kelompok 1 \\
+  \hline
+  2  & [Nilai X2]  & [Nilai Y2]  & Kelompok 1 \\
+  \hline
+  3  & [Nilai X3]  & [Nilai Y3]  & Kelompok 1 \\
+  \hline
+  4  & [Nilai X4]  & [Nilai Y4]  & Kelompok 1 \\
+  \hline
+  5  & [Nilai X5]  & [Nilai Y5]  & Kelompok 1 \\
+  \hline
+  6  & [Nilai X6]  & [Nilai Y6]  & Kelompok 1 \\
+  \hline
+  7  & [Nilai X7]  & [Nilai Y7]  & Kelompok 1 \\
+  \hline
+  8  & [Nilai X8]  & [Nilai Y8]  & Kelompok 1 \\
+  \hline
+  9  & [Nilai X9]  & [Nilai Y9]  & Kelompok 1 \\
+  \hline
+  10 & [Nilai X10] & [Nilai Y10] & Kelompok 1 \\
+  \hline
+  11 & [Nilai X11] & [Nilai Y11] & Kelompok 1 \\
+  \hline
+  12 & [Nilai X12] & [Nilai Y12] & Kelompok 1 \\
+  \hline
+  13 & [Nilai X13] & [Nilai Y13] & Kelompok 1 \\
+  \hline
+  14 & [Nilai X14] & [Nilai Y14] & Kelompok 1 \\
+  \hline
+  15 & [Nilai X15] & [Nilai Y15] & Kelompok 1 \\
+  \hline
+  16 & [Nilai X16] & [Nilai Y16] & Kelompok 1 \\
+  \hline
+  17 & [Nilai X17] & [Nilai Y17] & Kelompok 1 \\
+  \hline
+  18 & [Nilai X18] & [Nilai Y18] & Kelompok 1 \\
+  \hline
+  19 & [Nilai X19] & [Nilai Y19] & Kelompok 1 \\
+  \hline
+  20 & [Nilai X20] & [Nilai Y20] & Kelompok 1 \\
+  \hline
+  21 & [Nilai X21] & [Nilai Y21] & Kelompok 1 \\
+  \hline
+  22 & [Nilai X22] & [Nilai Y22] & Kelompok 1 \\
+  \hline
+  23 & [Nilai X23] & [Nilai Y23] & Kelompok 1 \\
+  \hline
+  24 & [Nilai X24] & [Nilai Y24] & Kelompok 1 \\
+  \hline
+  25 & [Nilai X25] & [Nilai Y25] & Kelompok 1 \\
+  \hline
+  26 & [Nilai X26] & [Nilai Y26] & Kelompok 2 \\
+  \hline
+  27 & [Nilai X27] & [Nilai Y27] & Kelompok 2 \\
+  \hline
+  28 & [Nilai X28] & [Nilai Y28] & Kelompok 2 \\
+  \hline
+  29 & [Nilai X29] & [Nilai Y29] & Kelompok 2 \\
+  \hline
+  30 & [Nilai X30] & [Nilai Y30] & Kelompok 2 \\
+  \hline
+  31 & [Nilai X31] & [Nilai Y31] & Kelompok 2 \\
+  \hline
+  32 & [Nilai X32] & [Nilai Y32] & Kelompok 2 \\
+  \hline
+  33 & [Nilai X33] & [Nilai Y33] & Kelompok 2 \\
+  \hline
+  34 & [Nilai X34] & [Nilai Y34] & Kelompok 2 \\
+  \hline
+  35 & [Nilai X35] & [Nilai Y35] & Kelompok 2 \\
+  \hline
+  36 & [Nilai X36] & [Nilai Y36] & Kelompok 2 \\
+  \hline
+  37 & [Nilai X37] & [Nilai Y37] & Kelompok 2 \\
+  \hline
+  38 & [Nilai X38] & [Nilai Y38] & Kelompok 2 \\
+  \hline
+  39 & [Nilai X39] & [Nilai Y39] & Kelompok 2 \\
+  \hline
+  40 & [Nilai X40] & [Nilai Y40] & Kelompok 2 \\
+  \hline
+  41 & [Nilai X41] & [Nilai Y41] & Kelompok 2 \\
+  \hline
+  42 & [Nilai X42] & [Nilai Y42] & Kelompok 2 \\
+  \hline
+  43 & [Nilai X43] & [Nilai Y43] & Kelompok 2 \\
+  \hline
+  44 & [Nilai X44] & [Nilai Y44] & Kelompok 2 \\
+  \hline
+  45 & [Nilai X45] & [Nilai Y45] & Kelompok 2 \\
+  \hline
+  46 & [Nilai X46] & [Nilai Y46] & Kelompok 2 \\
+  \hline
+  47 & [Nilai X47] & [Nilai Y47] & Kelompok 2 \\
+  \hline
+  48 & [Nilai X48] & [Nilai Y48] & Kelompok 2 \\
+  \hline
+  49 & [Nilai X49] & [Nilai Y49] & Kelompok 2 \\
+  \hline
+  50 & [Nilai X50] & [Nilai Y50] & Kelompok 2 \\
+  \hline
+\end{longtable}
+
+\clearpage
+\section*{Lampiran 2. Kode Program Analisis Data (Python)}
+\noindent\textit{[Petunjuk Pengisian: Sisipkan skrip kode pemrograman yang digunakan untuk melakukan otomasi pengolahan data dan visualisasi statistik.]}
+
+\begin{verbatim}
+import numpy as np
+import pandas as pd
+import scipy.stats as stats
+import matplotlib.pyplot as plt
+
+# Gunakan sedikitnya 50 sampel data riil.
+data = pd.read_csv('data_tubes.csv')
+X = data['X'].values
+Y = data['Y'].values
+n = len(X)
+
+mean_x, var_x, std_x = np.mean(X), np.var(X, ddof=1), np.std(X, ddof=1)
+mean_y, var_y, std_y = np.mean(Y), np.var(Y, ddof=1), np.std(Y, ddof=1)
+
+ci_90_x = stats.t.interval(0.90, df=n-1, loc=mean_x, scale=std_x/np.sqrt(n))
+ci_95_x = stats.t.interval(0.95, df=n-1, loc=mean_x, scale=std_x/np.sqrt(n))
+
+mu_0 = 5.0
+z_stat = (mean_x - mu_0) / (std_x / np.sqrt(n))
+p_val_two = 2 * (1 - stats.norm.cdf(abs(z_stat)))
+
+median_x = np.median(X)
+group1_y = Y[X <= median_x]
+group2_y = Y[X > median_x]
+var1, var2 = np.var(group1_y, ddof=1), np.var(group2_y, ddof=1)
+f_stat = var1 / var2 if var1 >= var2 else var2 / var1
+df1, df2 = len(group1_y) - 1, len(group2_y) - 1
+f_crit_05 = stats.f.ppf(0.95, df1, df2)
+f_crit_01 = stats.f.ppf(0.99, df1, df2)
+
+slope, intercept, r_val, p_val, std_err = stats.linregress(X, Y)
+r_squared = r_val ** 2
+
+print(f"Model Regresi: Y = {intercept:.4f} + {slope:.4f}X")
+print(f"Korelasi r = {r_val:.4f}, Determinasi R^2 = {r_squared:.4f}")
+print(f"Uji-T Regresi: p-value = {p_val:.4e}")
+\end{verbatim}
+
+\clearpage
+\section*{Lampiran 3. Uraian Perhitungan Manual dan Ringkasan Rumus}
+\noindent\textit{[Petunjuk Pengisian: Sisipkan bukti dan tahapan perhitungan matematis manual untuk menvalidasi hasil keluaran komputasi program.]}
+
+\begin{enumerate}
+  \item \textbf{Perhitungan Rata-rata dan Variansi Sampel:}
+  \begin{align*}
+    \bar{x} &= \frac{\sum x_i}{n} = \frac{[\sum X]}{50} = [\bar{x}] \\
+    s_x^2 &= \frac{\sum x_i^2 - \frac{(\sum x_i)^2}{n}}{n - 1} = \frac{[\sum X^2] - \frac{([\sum X])^2}{50}}{49} = [s_x^2]
+  \end{align*}
+  \item \textbf{Perhitungan Galat dan Selang Kepercayaan $95\%$:}
+  \begin{equation*}
+    e = 1{,}96 \times \frac{[s_x]}{\sqrt{50}} = [e_{95}] \implies [\bar{x} - e_{95}] < \mu < [\bar{x} + e_{95}]
+  \end{equation*}
+  \item \textbf{Perhitungan Rasio Variansi Distribusi F:}
+  \begin{equation*}
+    F_{\text{hitung}} = \frac{s_1^2}{s_2^2} = \frac{[s_1^2]}{[s_2^2]} = [F_{\text{hitung}}]
+  \end{equation*}
+  \item \textbf{Perhitungan Slope dan Intersep Regresi:}
+  \begin{align*}
+    b &= \frac{50([\sum XY]) - ([\sum X])([\sum Y])}{50([\sum X^2]) - ([\sum X])^2} = [b] \\
+    a &= [\bar{Y}] - [b][\bar{X}] = [a]
+  \end{align*}
+\end{enumerate}
+
+\clearpage
+\section*{Lampiran 4. Dokumentasi dan Bukti Pengumpulan Data}
+\noindent\textit{[Petunjuk Pengisian: Lampirkan bukti validitas pengumpulan data nyata, seperti tangkapan layar instrumen kuesioner Google Form, tautan data terbuka, atau dokumentasi wawancara/survei responden.]}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox[c][7cm][c]{0.85\textwidth}{\centering \textbf{[PLACEHOLDER DOKUMENTASI PENGUMPULAN DATA]}\\[0.3cm]
+  \textit{Gantilah kotak ini dengan tangkapan layar form kuesioner atau repositori data.}\\[0.2cm]
+  \small Bukti orisinalitas dan validitas sumber data nyata minimal 50 responden.}}
+  \caption{Dokumentasi Instrumen Survei Pengumpulan Data Responden}
+  \label{fig:dokumentasi_survei}
+\end{figure}

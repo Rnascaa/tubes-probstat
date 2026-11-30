@@ -56,7 +56,7 @@ Tahapan berikut mengikuti [spesifikasi tugas besar](docs/spek-tugas.pdf) dan ker
 | Bab III: Hasil dan Pembahasan | Statistik deskriptif dan penaksiran parameter, uji hipotesis, pembagian kelompok, uji F, regresi linier sederhana, dan analisis hasil terintegrasi. |
 | Bab IV: Kesimpulan | Jawaban atas rumusan masalah berdasarkan hasil penelitian. |
 | Daftar pustaka | Referensi yang digunakan dalam laporan. |
-| Lampiran | Pasangan durasi berkode, uraian perhitungan, dokumentasi survei, dan cuplikan perhitungan regresi. |
+| Lampiran | Pasangan durasi berkode, uraian perhitungan, dokumentasi survei, dan kode Python untuk analisis statistik. |
 
 ## Struktur berkas
 

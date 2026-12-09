@@ -2,7 +2,7 @@
 
 ## Status akhir
 
-Semua fase pengerjaan tugas besar telah selesai dan diverifikasi pada 9 Desember 2026. Keluaran pengumpulan lokal berada di `dist/`.
+Semua fase pengerjaan tugas besar telah selesai secara sementara dan diverifikasi pada 9 Desember 2026. Lampiran 5 sengaja dikeluarkan sementara dari laporan agar workbook dapat diedit manual terlebih dahulu. Keluaran `dist/` yang ada merupakan paket sebelumnya dan harus dibangun ulang setelah revisi workbook selesai.
 
 | Fase | Cakupan | Status |
 |---:|---|---:|
@@ -12,11 +12,11 @@ Semua fase pengerjaan tugas besar telah selesai dan diverifikasi pada 9 Desember
 | 4 | Integrasi hasil ke laporan LaTeX dan pemeriksaan struktur | Selesai |
 | 5 | Pembuatan serta validasi slide Beamer | Selesai |
 | 6 | Uraian perhitungan manual berbasis workbook, evaluasi LibreOffice, dan integrasi PDF | Selesai |
-| 7 | Audit kepatuhan, validasi statistik/dokumen, pemeriksaan privasi, dan packaging final | Selesai |
+| 7 | Audit kepatuhan, validasi statistik/dokumen, pemeriksaan privasi, dan packaging final | Selesai sementara; packaging menunggu revisi Lampiran 5 |
 
 ## Kriteria kelulusan final
 
-- Laporan final: 65 halaman PDF A4.
+- Laporan sementara tanpa Lampiran 5: 48 halaman PDF A4; setelah workbook selesai diedit dan Lampiran 5 diaktifkan kembali, jumlah halaman perlu diverifikasi ulang.
 - Slide final: 13 halaman PDF 16:9.
 - Workbook: 11 lembar, 2.155 formula aktif, 0 error formula setelah kalkulasi LibreOffice.
 - Validasi silang workbook–Python: 17/17 `LULUS`; selisih maksimum `2,503568×10⁻⁵`.

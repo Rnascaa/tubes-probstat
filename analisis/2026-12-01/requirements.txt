@@ -3,3 +3,4 @@ pandas==3.0.3
 scipy==1.18.0
 statsmodels==0.15.0
 PyMuPDF==1.28.2
+matplotlib==3.11.2

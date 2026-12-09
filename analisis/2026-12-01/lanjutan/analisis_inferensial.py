@@ -1,8 +1,11 @@
 """Hitung inferensi, periksa hasil, dan ekspor angka untuk laporan dan gambar."""
 
 from hashlib import sha256
+from datetime import datetime, timezone
 import json
 from pathlib import Path
+import platform
+import sys
 
 import numpy as np
 import pandas as pd
@@ -26,6 +29,10 @@ SEED = 20261201
 
 def check_close(actual, expected):
     np.testing.assert_allclose(actual, expected, rtol=1e-10, atol=1e-13)
+
+
+def file_sha256(path: Path) -> str:
+    return sha256(path.read_bytes()).hexdigest()
 
 
 def estimates(data, summary):
@@ -223,8 +230,14 @@ def histogram(data):
         values = data[name]
         edges = np.arange(0, (int(values.max()) // 10 + 2) * 10, 10)
         frequencies, _ = np.histogram(values, bins=edges)
-        manual = pd.cut(values, edges, right=False).value_counts(sort=False)
-        np.testing.assert_array_equal(frequencies, manual.to_numpy())
+        # Replikasi aturan interval numpy secara eksplisit: batas kiri
+        # termasuk, batas kanan tidak termasuk, kecuali kelas terakhir yang
+        # juga memasukkan endpoint paling kanan.
+        manual = np.array([
+            ((values >= lo) & ((values < hi) if hi != edges[-1] else (values <= hi))).sum()
+            for lo, hi in zip(edges[:-1], edges[1:])
+        ])
+        np.testing.assert_array_equal(frequencies, manual)
         check_close(frequencies.sum(), len(values))
         rows.extend(dict(variable=name, low=int(lo), high=int(hi), right_closed=bool(last),
                          frequency=int(count), relative=count / len(values))
@@ -242,6 +255,20 @@ def main():
         raise ValueError("Dataset anonim tidak memenuhi format atau batas validasi.")
     if any(summary[key]["n"] != len(data) for key in ("X", "Y")):
         raise ValueError("Ukuran sampel berbeda dari hasil deskriptif.")
+    # Lindungi pipeline dari penggabungan keluaran deskriptif yang stale:
+    # seluruh besaran dasar yang menjadi input inferensi harus cocok dengan data.
+    for name in ("X", "Y"):
+        values = data[name].to_numpy()
+        expected = summary[name]
+        checks = {
+            "minimum": values.min(), "maksimum": values.max(),
+            "mean": values.mean(), "median": np.median(values),
+            "variansi_sampel": values.var(ddof=1),
+            "jumlah_nilai": values.sum(), "jumlah_kuadrat": values @ values,
+        }
+        for key, actual in checks.items():
+            if not np.isclose(actual, expected[key], rtol=1e-10, atol=1e-13):
+                raise ValueError(f"Statistik deskriptif {name}.{key} tidak cocok dengan data.")
 
     ci = estimates(data, summary)
     tests = mean_tests(data["Y"])
@@ -255,19 +282,39 @@ def main():
         diagnostic["shapiro"].append(dict(variable=name, n=len(values), w=result.statistic,
                                           p_value=result.pvalue))
     hist = histogram(data)
-    result = dict(n=len(data), data_sha256=sha256(DATA.read_bytes()).hexdigest(),
-                  versions=dict(numpy=np.__version__, pandas=pd.__version__,
-                                scipy=scipy.__version__, statsmodels=statsmodels.__version__),
-                  bootstrap=dict(seed=SEED, draws=BOOTSTRAP_DRAWS), estimates=ci, mean_tests=tests,
-                  variance_test=variance_test, regression=model, diagnostics=diagnostic,
-                  histogram=hist)
+    result = dict(
+        n=len(data),
+        data_sha256=file_sha256(DATA),
+        descriptive_sha256=file_sha256(DESCRIPTIVE),
+        script_sha256=file_sha256(Path(__file__)),
+        executed_at_utc=datetime.now(timezone.utc).isoformat(),
+        runtime=dict(python=sys.version.split()[0], platform=platform.platform()),
+        versions=dict(numpy=np.__version__, pandas=pd.__version__,
+                      scipy=scipy.__version__, statsmodels=statsmodels.__version__),
+        bootstrap=dict(seed=SEED, draws=BOOTSTRAP_DRAWS, method="iid_percentile_variance_ddof1",
+                       rng="numpy.default_rng", quantile_method="numpy_default"),
+        estimates=ci, mean_tests=tests, variance_test=variance_test,
+        regression=model, diagnostics=diagnostic, histogram=hist)
     OUTPUT.mkdir(exist_ok=True)
     (OUTPUT / "inferensi.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=2, default=lambda x: x.item(),
                    allow_nan=False) + "\n", encoding="utf-8")
-    for name, frame in {"interval": pd.DataFrame(ci), "uji_rata_rata": pd.DataFrame(tests),
+    interval_rows = []
+    for entry in ci:
+        row = {key: entry[key] for key in
+               ("variable", "level", "alpha", "df", "mean", "se", "z", "t",
+                "e_z", "e_t", "q_low", "q_high", "pivot")}
+        for prefix in ("ci_z", "ci_t", "ci_chi", "ci_boot"):
+            row[f"{prefix}_low"], row[f"{prefix}_high"] = entry[prefix]
+        interval_rows.append(row)
+    f_rows = []
+    for entry in variance_test["limits"]:
+        f_rows.append(dict(entry, df1=variance_test["df1"], df2=variance_test["df2"],
+                            ratio=variance_test["ratio"], p_value=variance_test["p_value"],
+                            quantile_convention="right_tail_requested_two_sided_decision"))
+    for name, frame in {"interval": pd.DataFrame(interval_rows), "uji_rata_rata": pd.DataFrame(tests),
                         "kelompok": pd.DataFrame(variance_test["groups"]),
-                        "titik_f": pd.DataFrame(variance_test["limits"]),
+                        "titik_f": pd.DataFrame(f_rows),
                         "histogram": pd.DataFrame(hist), "koordinat_regresi": coordinates,
                         "qq_residual": qq, "anggota_kelompok": data.assign(kelompok=group)}.items():
         frame.to_csv(OUTPUT / f"{name}.csv", index=False, lineterminator="\n")

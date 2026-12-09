@@ -39,6 +39,6 @@ Variansi dan standar deviasi menggunakan pembagi n − 1. Kuartil memakai interp
 
 Dataset hanya memuat ID dan durasi. Identitas tidak disalin ke keluaran, log, atau tabel pemetaan. ID diwarisi dari Clean.csv sehingga sumber asli masih memungkinkan penautan kembali; jangan menyebutnya anonimitas yang tidak dapat dibalik. Pemeriksaan kewajaran dan kecocokan CSV tidak membuktikan keaslian survei atau keterwakilan seluruh mahasiswa.
 
-Definisi jam/7 hari dan sampel lintas perguruan tinggi mengikuti CSV serta penegasan pengguna. Kerangka laporan lama yang menyebut jam/hari dan ITERA belum diperbarui pada tahap ini. Bukti konfirmasi populasi dengan dosen dan metode perekrutan tetap perlu dilengkapi untuk laporan akhir.
+Definisi jam/7 hari, populasi mahasiswa aktif perguruan tinggi di Indonesia, sampel 108 mahasiswa dari berbagai perguruan tinggi, serta non-probability sampling dengan pendekatan convenience sampling mengikuti keputusan metodologis final project. Pengumpulan data dilakukan melalui kuesioner daring Google Forms. Generalisasi dibatasi karena peluang pemilihan tidak diketahui. Nilai pembanding μ₀=14 jam per minggu diperlakukan sebagai tolok ukur hipotetis, bukan standar akademik resmi.
 
-Pekerjaan berhenti pada statistika deskriptif: tidak menghasilkan histogram, uji asumsi, penaksiran parameter, uji hipotesis, uji F, regresi, laporan PDF, atau presentasi.
+Pipeline analisis telah dilanjutkan hingga statistika inferensial, regresi, diagnostik, visualisasi, dan laporan PDF. Presentasi dan ZIP belum dikerjakan pada tahap ini. Keputusan metodologis populasi, sampel, teknik sampling, dan tolok ukur hipotesis tercatat sebagai pending lecturer confirmation pada catatan verifikasi internal.

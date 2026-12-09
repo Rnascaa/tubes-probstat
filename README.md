@@ -31,17 +31,17 @@ Istilah *pengaruh* dalam judul dianalisis sebagai hubungan statistik melalui reg
 
 Laporan [PDF](main.pdf) memuat analisis 108 pasangan durasi dari mahasiswa aktif berbagai perguruan tinggi dan tabel pasangan berkode. Kode, hasil terperinci, pemeriksaan, dan perintah reproduksi tercantum dalam [catatan verifikasi](analisis/2026-12-01/lanjutan/catatan-verifikasi.md).
 
-Tujuh grafik masih berupa placeholder. Gunakan [panduan gambar](panduan-gambar.md) untuk memasang grafik sebelum pemeriksaan akhir.
+Tujuh grafik analisis telah dibuat dalam format PDF vektor dan diintegrasikan ke laporan. Pemeriksaan akhir visual dilakukan setelah kompilasi ulang.
 
 ## Alur pengerjaan tugas
 
 Tahapan berikut mengikuti [spesifikasi tugas besar](docs/spek-tugas.pdf) dan kerangka dalam `isi.tex`.
 
-1. Menetapkan populasi, sampel, dan instrumen survei. Penelitian mencakup mahasiswa aktif lintas perguruan tinggi. Bukti konfirmasi definisi populasi dan sampel dari dosen pengampu perlu dicatat sebelum pengumpulan.
+1. Menetapkan populasi, sampel, dan instrumen survei. Populasi sasaran adalah mahasiswa aktif perguruan tinggi di Indonesia; sampel terdiri atas 108 mahasiswa aktif dari berbagai perguruan tinggi. Pengumpulan dilakukan melalui Google Forms dengan non-probability sampling menggunakan pendekatan convenience sampling.
 2. Mengumpulkan sedikitnya 50 pasangan data numerik X dan Y dari responden nyata. Mencatat sumber, prosedur pengumpulan, dan bukti survei, lalu menyusun tabel data mentah dengan satu baris per responden.
 3. Memeriksa kelengkapan dan konsistensi satuan data. Menghitung minimum, maksimum, rentang, rata-rata, variansi sampel, dan standar deviasi, kemudian membuat histogram X dan Y.
 4. Menaksir rata-rata dan variansi populasi pada tingkat kepercayaan 90% dan 95%. Menyertakan langkah perhitungan, galat estimasi, serta visualisasi distribusi normal dan chi-square yang diminta dalam spesifikasi.
-5. Menguji hipotesis rata-rata satu arah dan dua arah pada tingkat kepercayaan 90%, 95%, dan 99%. Menentukan nilai acuan rata-rata beserta alasannya, hipotesis nol dan alternatif, statistik uji, daerah kritis, keputusan, dan interpretasi.
+5. Menguji hipotesis rata-rata satu arah dan dua arah pada tingkat kepercayaan 90%, 95%, dan 99% dengan tolok ukur hipotetis μ₀=14 jam per minggu. Nilai tersebut bukan standar akademik resmi. Menentukan hipotesis nol dan alternatif, statistik uji, daerah kritis, keputusan, dan interpretasi.
 6. Membagi responden menjadi dua kelompok yang tidak beririsan berdasarkan X, dengan batas yang logis dan dijelaskan. Contoh dalam kerangka memakai X kurang dari atau sama dengan median dan X lebih dari median. Membandingkan variansi Y pada kedua kelompok menggunakan distribusi F dengan titik kritis f(0,05) dan f(0,01).
 7. Membentuk model regresi linier sederhana `Y_hat = a + bX`, menghitung korelasi Pearson dan koefisien determinasi, lalu menguji signifikansi koefisien regresi melalui uji-t pada tingkat kepercayaan 95%. Menyertakan scatter plot, garis regresi, serta contoh prediksi interpolasi dan ekstrapolasi.
 8. Menghubungkan hasil deskriptif, penaksiran, uji hipotesis, uji variansi, dan regresi dalam satu pembahasan. Menulis kesimpulan yang menjawab rumusan masalah, memeriksa perhitungan dengan contoh manual, dan mengganti seluruh placeholder sebelum menyusun keluaran akhir.

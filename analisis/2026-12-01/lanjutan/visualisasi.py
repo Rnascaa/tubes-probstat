@@ -197,7 +197,7 @@ def mean_tests(result: dict) -> None:
             ax.text(0.03, 0.93, f"t hitung = {stat:.4f}\n{region}", transform=ax.transAxes,
                     va="top", fontsize=7.4,
                     bbox={"facecolor": "white", "alpha": 0.82, "edgecolor": "none"})
-    fig.suptitle(r"Daerah penolakan uji Student-$t_{107}$ terhadap $\mu_0=14$", fontsize=12, fontweight="bold")
+    fig.suptitle(r"Uji Student-$t_{107}$ terhadap tolok ukur hipotetis $\mu_0=14$", fontsize=12, fontweight="bold")
     save(fig, "uji_rata_rata.pdf")
 
 

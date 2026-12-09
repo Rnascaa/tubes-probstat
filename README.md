@@ -44,7 +44,7 @@ Tahapan berikut mengikuti [spesifikasi tugas besar](docs/spek-tugas.pdf) dan ker
 5. Menguji hipotesis rata-rata satu arah dan dua arah pada tingkat kepercayaan 90%, 95%, dan 99% dengan tolok ukur hipotetis μ₀=14 jam per minggu. Nilai tersebut bukan standar akademik resmi. Menentukan hipotesis nol dan alternatif, statistik uji, daerah kritis, keputusan, dan interpretasi.
 6. Membagi responden menjadi dua kelompok yang tidak beririsan berdasarkan X, dengan batas yang logis dan dijelaskan. Contoh dalam kerangka memakai X kurang dari atau sama dengan median dan X lebih dari median. Membandingkan variansi Y pada kedua kelompok menggunakan distribusi F dengan titik kritis f(0,05) dan f(0,01).
 7. Membentuk model regresi linier sederhana `Y_hat = a + bX`, menghitung korelasi Pearson dan koefisien determinasi, lalu menguji signifikansi koefisien regresi melalui uji-t pada tingkat kepercayaan 95%. Menyertakan scatter plot, garis regresi, serta contoh prediksi interpolasi dan ekstrapolasi.
-8. Menghubungkan hasil deskriptif, penaksiran, uji hipotesis, uji variansi, dan regresi dalam satu pembahasan. Menulis kesimpulan yang menjawab rumusan masalah, memeriksa perhitungan dengan contoh manual, dan mengganti seluruh placeholder sebelum menyusun keluaran akhir.
+8. Menghubungkan hasil deskriptif, penaksiran, uji hipotesis, uji variansi, dan regresi dalam satu pembahasan. Menulis kesimpulan yang menjawab rumusan masalah, memeriksa perhitungan dengan dokumentasi spreadsheet, dan mengganti seluruh placeholder sebelum menyusun keluaran akhir.
 
 ## Susunan laporan
 
@@ -56,7 +56,7 @@ Tahapan berikut mengikuti [spesifikasi tugas besar](docs/spek-tugas.pdf) dan ker
 | Bab III: Hasil dan Pembahasan | Statistik deskriptif dan penaksiran parameter, uji hipotesis, pembagian kelompok, uji F, regresi linier sederhana, dan analisis hasil terintegrasi. |
 | Bab IV: Kesimpulan | Jawaban atas rumusan masalah berdasarkan hasil penelitian. |
 | Daftar pustaka | Referensi yang digunakan dalam laporan. |
-| Lampiran | Pasangan durasi berkode, uraian perhitungan, dokumentasi survei, dan kode Python untuk analisis statistik. |
+| Lampiran | Pasangan durasi berkode, uraian perhitungan berbasis spreadsheet, dokumentasi survei, dan kode Python untuk analisis statistik. |
 
 ## Struktur berkas
 
@@ -69,9 +69,10 @@ Tahapan berikut mengikuti [spesifikasi tugas besar](docs/spek-tugas.pdf) dan ker
 | [isi.tex](isi.tex) | Isi Bab I sampai Bab IV, daftar pustaka, dan lampiran. |
 | [config.sty](config.sty) | Pengaturan font, margin, spasi, judul, daftar isi, sitasi, dan format halaman. |
 | [referensi.bib](referensi.bib) | Basis data referensi untuk daftar pustaka. |
-| [gambar/](gambar/) | Aset gambar laporan; saat ini berisi logo ITERA. |
+| [gambar/](gambar/) | Aset logo, dokumentasi survei, dan tujuh grafik analisis laporan. |
 | [docs/spek-tugas.pdf](docs/spek-tugas.pdf) | Ketentuan dan spesifikasi tugas besar. |
 | [main.pdf](main.pdf) | PDF hasil kompilasi laporan yang tersimpan di repositori. |
+| [lampiran/perhitungan-manual.xlsx](lampiran/perhitungan-manual.xlsx) | Dokumentasi uraian perhitungan berbasis spreadsheet dengan formula yang dapat diperiksa. |
 | `.gitignore` | Mengecualikan folder `tmp/` dan berkas bantu kompilasi dari Git. |
 | `.gitattributes` | Menandai PDF dan PNG sebagai berkas biner. |
 

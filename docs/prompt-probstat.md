@@ -42,7 +42,7 @@ Gunakan Python (Pandas, NumPy, SciPy, dan Statsmodels atau pustaka yang setara) 
 
 - Lakukan uji satu arah kiri, satu arah kanan, dan dua arah terhadap rata-rata waktu belajar mandiri mahasiswa (Y), menggunakan rata-rata sampel dari tahap penaksiran parameter.
 - Gunakan tingkat kepercayaan 90%, 95%, dan 99% (α = 0,10; 0,05; 0,01).
-- Tetapkan nilai rata-rata hipotesis (μ₀) berdasarkan acuan yang sah atau tolok ukur yang jelas dan relevan. Jangan memilih nilai berdasarkan keinginan memperoleh hasil signifikan, dan jangan mengklaim tolok ukur ilustratif sebagai standar resmi. Jika tidak ada acuan yang terkonfirmasi, nyatakan nilai sebagai skenario pengujian ilustratif beserta keterbatasannya dan tandai untuk verifikasi kelompok.
+- Gunakan nilai rata-rata hipotesis final μ₀=14 jam per minggu sebagai tolok ukur hipotetis yang jelas dan relevan. Nilai ini bukan standar akademik resmi atau ketentuan beban SKS dan harus disebut konsisten dalam metodologi, hasil, pembahasan, kesimpulan, kode, serta dokumentasi internal project.
 - Rumuskan H₀ dan H₁ untuk setiap pengujian. Sajikan statistik uji, derajat kebebasan jika relevan, nilai kritis, daerah penolakan, p-value, keputusan, dan interpretasi. Gunakan istilah “gagal menolak H₀”, bukan menyatakan H₀ terbukti benar.
 - Sajikan tabel ringkasan seluruh pengujian. Sediakan placeholder grafik daerah kritis apabila diperlukan untuk memperjelas pembahasan.
 
@@ -101,7 +101,7 @@ LAMPIRAN
 ```
 
 - **BAB I:** susun latar belakang yang relevan, berbasis referensi nyata, serta rumusan masalah dan tujuan yang selaras dengan seluruh metode penelitian. Hindari asumsi awal bahwa bermain game pasti menurunkan waktu belajar.
-- **BAB II:** jelaskan definisi operasional X dan Y, satuan jam/7 hari, sumber data, teknik pengumpulan data, populasi, sampel, kriteria responden, pembersihan data, kerahasiaan identitas, dan metode analisis. Definisi populasi dan sampel harus sesuai dengan dokumentasi dan konfirmasi dosen. Jangan mengarang persetujuan atau informasi yang belum diketahui; tandai kebutuhan konfirmasi pada catatan pengerjaan terpisah. Sajikan tabel pasangan X dan Y lengkap dengan kode responden, tanpa identitas pribadi. Tabel panjang dapat diletakkan di lampiran dengan rujukan yang jelas dari bagian utama.
+- **BAB II:** jelaskan definisi operasional X dan Y, satuan jam/7 hari, sumber data, teknik pengumpulan data, populasi, sampel, kriteria responden, pembersihan data, kerahasiaan identitas, dan metode analisis. Definisi populasi dan sampel harus sesuai dengan keputusan metodologis final project dan dokumentasi yang tersedia. Jangan mengarang persetujuan atau informasi yang belum diketahui. Sajikan tabel pasangan X dan Y lengkap dengan kode responden, tanpa identitas pribadi. Tabel panjang dapat diletakkan di lampiran dengan rujukan yang jelas dari bagian utama.
 - **BAB III:** sajikan seluruh hasil analisis secara sistematis sesuai subbab 3.1–3.6. Sertakan dasar rumus, substitusi nilai aktual, langkah perhitungan, tabel ringkasan, keputusan statistik, dan interpretasi kontekstual. Hindari pengulangan rumus atau uraian panjang yang tidak menambah pemahaman; perhitungan rinci dapat disertakan di lampiran.
 - **BAB IV:** jawab rumusan masalah secara langsung berdasarkan hasil penelitian. Jangan memperkenalkan hasil baru atau mengklaim pengaruh kausal.
 - **Daftar pustaka:** gunakan sumber yang nyata, relevan, dan dapat diverifikasi. Utamakan sumber metodologi statistik yang otoritatif serta literatur tentang topik penelitian. Pertahankan gaya sitasi yang telah ditetapkan dan pastikan seluruh sitasi memiliki entri yang cocok dalam `referensi.bib`. Jangan mengarang penulis, judul, DOI, URL, atau tahun publikasi. Bila akses referensi terbatas, gunakan sumber yang benar-benar tersedia dan laporkan kekurangannya di luar naskah.
@@ -111,9 +111,9 @@ Pertahankan format laporan yang sudah tersedia dan ikuti ketentuan cover pada sp
 
 ## 4. Ketentuan gambar dan placeholder
 
-**Jangan membuat, merender, mengambil, atau memasukkan gambar grafik baru. Seluruh grafik akan dibuat dan dimasukkan secara manual oleh kelompok.** Pertahankan aset cover/logo yang sudah ada. Lakukan seluruh perhitungan numerik yang diperlukan untuk membuat grafik secara akurat.
+Tujuh grafik analisis dalam format PDF vektor telah dibuat, diperiksa secara visual, dan diintegrasikan ke laporan. Pertahankan aset cover/logo serta grafik yang sudah tervalidasi; jangan membuat grafik tambahan dalam tahap finalisasi metodologis ini. Seluruh perhitungan numerik grafik harus tetap bersumber dari dataset final yang sama.
 
-Pada posisi setiap gambar yang dibutuhkan dalam laporan, sediakan placeholder LaTeX yang dapat dikompilasi meskipun file gambar belum tersedia. Gunakan kotak sederhana dengan ukuran proporsional, identitas gambar yang jelas, caption akademik, dan label unik untuk rujukan silang. Jika kelak gambar tersedia, mekanisme placeholder harus mudah diganti atau otomatis menampilkan aset yang sesuai, misalnya melalui `\IfFileExists`. Jangan menggunakan gambar tiruan yang menyerupai hasil penelitian.
+Jika ada aset yang belum tersedia pada pekerjaan lanjutan, gunakan placeholder LaTeX yang dapat dikompilasi dengan kotak sederhana, identitas gambar yang jelas, caption akademik, dan label unik untuk rujukan silang. Jangan menggunakan gambar tiruan yang menyerupai hasil penelitian.
 
 Minimal siapkan placeholder untuk:
 
@@ -127,7 +127,7 @@ Minimal siapkan placeholder untuk:
 | Scatter plot dan garis regresi | Seluruh pasangan X dan Y, persamaan regresi, rentang sumbu, dan satuan. |
 | Grafik diagnostik tambahan (bila dibahas) | Data Q-Q plot, residual plot, boxplot, atau Cook's Distance yang relevan. |
 
-Gabungkan panel apabila diperlukan agar laporan tidak dipenuhi placeholder yang berulang, selama seluruh variabel dan tingkat kepercayaan wajib tetap terwakili. Siapkan satu file `panduan-gambar.md` di luar naskah laporan, yang mencantumkan nomor/label gambar, nama file gambar yang diharapkan, lokasi pemasangan, ukuran yang disarankan, data sumber, nilai kritis, label sumbu, area arsiran, caption, dan hal yang perlu diperiksa secara manual. Sediakan CSV pendukung bila diperlukan. Jangan menampilkan petunjuk teknis pemasangan tersebut dalam narasi laporan.
+Gabungkan panel apabila diperlukan agar laporan tidak dipenuhi gambar berulang, selama seluruh variabel dan tingkat kepercayaan wajib tetap terwakili. Pertahankan `panduan-gambar.md` di luar naskah laporan sebagai catatan sumber data, nilai kritis, label sumbu, caption, dan pemeriksaan visual grafik yang sudah terintegrasi. Jangan menampilkan petunjuk teknis pemasangan tersebut dalam narasi laporan.
 
 Caption harus menjelaskan substansi gambar. Pada kotak placeholder, cukup tampilkan penanda bahwa gambar belum tersedia; jangan menjelaskan direktori, proses pembuatan, atau instruksi kepada penyusun. Jangan menulis interpretasi seolah-olah grafik yang belum dibuat telah diamati. Interpretasi yang didukung oleh perhitungan numerik boleh ditulis, dengan pemeriksaan visual akhir dicatat di luar laporan.
 
@@ -146,10 +146,10 @@ Hindari bahasa percakapan, klaim tanpa bukti, kalimat generik, pengulangan, dan 
 3. Periksa setiap ketentuan wajib spesifikasi terhadap isi laporan, termasuk interpretasi terintegrasi, interpolasi, ekstrapolasi, seluruh tingkat kepercayaan, dan placeholder visualisasi yang diwajibkan.
 4. Kompilasi `main.tex` menjadi `main.pdf` memakai konfigurasi proyek yang sudah ada. Pastikan tidak ada error kompilasi, sitasi atau rujukan silang tidak terselesaikan, tabel terpotong, persamaan keluar margin, atau halaman kosong yang tidak disengaja. Periksa hasil render PDF secara visual jika alat tersedia.
 5. Pastikan data pribadi tidak muncul dalam naskah, lampiran publik, grafik pendukung, atau output yang akan dibagikan. Pertahankan data asli dalam arsip internal dengan akses terbatas.
-6. Buat dokumentasi terpisah yang mencatat hasil pengujian, keputusan metodologis, pelanggaran asumsi, keterbatasan, sumber acuan, pekerjaan yang memerlukan konfirmasi dosen, dan daftar gambar yang masih harus dimasukkan.
+6. Buat dokumentasi terpisah yang mencatat hasil pengujian, keputusan metodologis final, pelanggaran asumsi, keterbatasan, sumber acuan, dan pemeriksaan tujuh gambar yang telah dimasukkan.
 
-Keluaran utama adalah laporan ilmiah lengkap dalam `main.pdf` beserta sumber laporan yang telah diperbarui, seluruh kode dan hasil analisis statistik, dataset anonim, `panduan-gambar.md`, serta catatan verifikasi. Jangan membuat slide presentasi atau ZIP pengumpulan pada eksekusi ini; keduanya dikerjakan setelah gambar manual dimasukkan dan laporan diverifikasi kembali. Spesifikasi akhir pengumpulan tetap mewajibkan laporan dan slide PDF dalam ZIP dengan penamaan sesuai kelas dan kelompok.
+Keluaran utama tahap ini adalah laporan ilmiah lengkap dalam `main.pdf` beserta sumber laporan yang telah diperbarui, seluruh kode dan hasil analisis statistik, dataset berkode, spreadsheet perhitungan manual, `panduan-gambar.md`, serta catatan verifikasi. Jangan membuat slide presentasi atau ZIP pengumpulan dalam tahap finalisasi metodologis ini; keduanya merupakan tahap terpisah setelah keputusan metodologis dan laporan selesai ditinjau.
 
 Eksekusi seluruh tahapan secara langsung, bukan hanya memberikan rencana atau contoh kode. Jangan berhenti setelah satu tahap yang berhasil. Apabila terdapat data, acuan, atau alat yang tidak tersedia, selesaikan bagian yang dapat dikerjakan secara sah dan catat secara jujur bagian yang belum dapat diverifikasi. Jangan mengarang informasi demi mengisi kekosongan.
 
-Setelah selesai, berikan ringkasan hasil utama penelitian, daftar file yang dibuat atau diperbarui, hasil verifikasi, serta checklist kesesuaian dengan spesifikasi. Bedakan antara **laporan selesai secara substansi** dan **laporan siap dikumpulkan**: gambar manual, konfirmasi yang masih tertunda, serta verifikasi akhir harus diselesaikan sebelum laporan dinyatakan final.
+Setelah selesai, berikan ringkasan hasil utama penelitian, daftar file yang dibuat atau diperbarui, hasil verifikasi, serta checklist kesesuaian dengan spesifikasi. Bedakan antara laporan selesai secara substansi dan laporan siap dikumpulkan berdasarkan verifikasi akhir yang masih diperlukan.

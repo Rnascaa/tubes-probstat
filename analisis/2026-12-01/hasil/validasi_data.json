@@ -63,7 +63,10 @@
   "nilai_diubah": 0,
   "sel_format_dinormalisasi": 2,
   "satuan": "jam/7 hari",
+  "populasi_sasaran": "Mahasiswa aktif pada perguruan tinggi di Indonesia.",
   "populasi_operasional": "Mahasiswa aktif dari berbagai perguruan tinggi yang mengisi survei dan menyetujui partisipasi.",
+  "teknik_sampling": "Non-probability sampling dengan pendekatan convenience sampling.",
+  "tolok_ukur_hipotesis": "mu_0=14 jam per minggu sebagai tolok ukur hipotetis, bukan standar akademik resmi atau ketentuan beban SKS.",
   "cakupan_institusi": "Lebih dari satu perguruan tinggi; tidak dilakukan pembatasan ke ITERA.",
   "batas_validasi": "Kesamaan file dan kewajaran internal tidak membuktikan keaslian lapangan atau keterwakilan populasi."
 }

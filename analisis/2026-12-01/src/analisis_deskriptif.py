@@ -142,7 +142,10 @@ def reconcile() -> tuple[pd.DataFrame, dict, list[dict], list[dict]]:
         "maksimum_jumlah_xy": float((frame.X + frame.Y).max()),
         "baris_dihapus": 0, "nilai_diimputasi": 0, "nilai_diubah": 0,
         "sel_format_dinormalisasi": len(changes), "satuan": "jam/7 hari",
+        "populasi_sasaran": "Mahasiswa aktif pada perguruan tinggi di Indonesia.",
         "populasi_operasional": "Mahasiswa aktif dari berbagai perguruan tinggi yang mengisi survei dan menyetujui partisipasi.",
+        "teknik_sampling": "Non-probability sampling dengan pendekatan convenience sampling.",
+        "tolok_ukur_hipotesis": "mu_0=14 jam per minggu sebagai tolok ukur hipotetis, bukan standar akademik resmi atau ketentuan beban SKS.",
         "cakupan_institusi": "Lebih dari satu perguruan tinggi; tidak dilakukan pembatasan ke ITERA.",
         "batas_validasi": "Kesamaan file dan kewajaran internal tidak membuktikan keaslian lapangan atau keterwakilan populasi.",
     }
@@ -237,15 +240,15 @@ Judul: Analisis Pengaruh Durasi Bermain Game terhadap Waktu Belajar Mandiri sert
 
 Analisis mencakup validasi sumber, pembersihan format, penghilangan identitas dari keluaran, dan statistika deskriptif terhadap {len(frame)} responden. Target 1 Desember 2026 berasal dari instruksi pengerjaan; spesifikasi yang tersedia menetapkan tenggat akhir 11 Desember 2026 pukul 23.59 WIB, tanpa rincian jadwal harian.
 
-Acuan: [spesifikasi tugas](../../../docs/spek-tugas.pdf), halaman 1 untuk minimal 50 sampel nyata, dua variabel numerik, dan penjelasan pengumpulan data; halaman 2 untuk minimum, maksimum, mean, variansi, dan standar deviasi. Median, modus, kuartil, IQR, skewness, dan kurtosis ditambahkan sesuai instruksi pengguna. Histogram serta tahapan inferensial dalam spesifikasi ditunda sesuai batas pengerjaan ini.
+Acuan: [spesifikasi tugas](../../../docs/spek-tugas.pdf), halaman 1 untuk minimal 50 sampel nyata, dua variabel numerik, dan penjelasan pengumpulan data; halaman 2 untuk minimum, maksimum, mean, variansi, dan standar deviasi. Median, modus, kuartil, IQR, skewness, dan kurtosis ditambahkan sesuai kebutuhan analisis. Tahapan inferensial, regresi, diagnostik, dan visualisasi dilanjutkan dalam paket analisis lanjutan dengan keputusan metodologis final yang sama.
 
 ## Definisi variabel dan cakupan sampel
 
 X adalah total durasi bermain game selama tujuh hari terakhir. Y adalah total durasi belajar mandiri selama tujuh hari terakhir. Satuan keduanya jam/7 hari. Nilai tidak dibagi tujuh. Kedua aktivitas dipilih untuk mendeskripsikan penggunaan waktu mahasiswa; persaingan alokasi waktu hanya merupakan alasan konseptual, belum merupakan hasil analisis hubungan.
 
-Sumbernya dua ekspor CSV survei dalam `docs/`: berkas berakhiran `Responden.csv` memuat jawaban asli dan identitas, sedangkan `Clean.csv` memuat ID anonim serta X dan Y. Cap waktu menunjukkan periode pengisian {validation['periode_pengisian']['awal']} sampai {validation['periode_pengisian']['akhir']}. Format ekspor konsisten dengan kuesioner daring; formulir asli, metode perekrutan, dan bukti pengumpulan belum tersedia untuk diverifikasi. Dengan demikian, rancangan sampling acak maupun keterwakilan populasi tidak diasumsikan.
+Sumbernya dua ekspor CSV survei dalam `docs/`: berkas berakhiran `Responden.csv` memuat jawaban asli dan identitas, sedangkan `Clean.csv` memuat ID berkode serta X dan Y. Cap waktu menunjukkan periode pengisian {validation['periode_pengisian']['awal']} sampai {validation['periode_pengisian']['akhir']}. Format ekspor konsisten dengan kuesioner daring. Detail penyebaran tidak tercatat dalam CSV; klasifikasi teknik sampling mengikuti keputusan metodologis final project. Dengan demikian, rancangan sampling acak maupun keterwakilan populasi tidak diasumsikan.
 
-Sampel operasional terdiri atas mahasiswa aktif dari berbagai perguruan tinggi yang mengisi survei dan menyetujui partisipasi. Seluruh {len(frame)} respons dipertahankan. Hasil berlaku sebagai deskripsi sampel ini, bukan klaim representatif seluruh mahasiswa. Sesuai penegasan pengguna, analisis tidak dibatasi ke ITERA. Kerangka lama dalam `identitas.tex`, `isi.tex`, dan `README.md` masih menyebut jam/hari dan sebagian membatasi populasi ke ITERA; untuk pekerjaan ini definisi CSV dan penegasan pengguna menjadi acuan. Berkas laporan tersebut tidak disunting dalam tahap ini. Spesifikasi meminta konfirmasi populasi dan sampel dengan dosen; bukti konfirmasi tidak tersedia di direktori tugas.
+Populasi sasaran ditetapkan sebagai mahasiswa aktif pada perguruan tinggi di Indonesia. Sampel operasional terdiri atas mahasiswa aktif dari berbagai perguruan tinggi yang mengisi survei dan menyetujui partisipasi. Teknik sampling ditetapkan sebagai non-probability sampling dengan pendekatan convenience sampling. Seluruh {len(frame)} respons dipertahankan. Hasil terutama merupakan deskripsi sampel ini dan generalisasi ke seluruh populasi dibatasi karena peluang pemilihan tidak diketahui.
 
 ## Rekonsiliasi dan kelengkapan
 
@@ -303,7 +306,7 @@ Program memeriksa SHA-256 kedua CSV dan spesifikasi sebelum serta setelah ekseku
 - [x] Mendokumentasikan rumus, substitusi, hasil, dan interpretasi awal.
 - [x] Menyediakan kode, data, hasil, dokumentasi, dan program QA yang dapat dijalankan ulang.
 
-Status QA numerik ditetapkan oleh `hasil/qa.json`, bukan oleh checklist statis. Target tahap deskriptif ini tidak mencakup histogram, uji asumsi, penaksiran parameter, uji hipotesis, uji F, regresi, laporan PDF, maupun presentasi. Keaslian lapangan dan konfirmasi populasi dengan dosen tetap memerlukan bukti di luar kedua CSV.
+Status QA numerik ditetapkan oleh `hasil/qa.json`, bukan oleh checklist statis. Keaslian lapangan dan keterwakilan populasi tidak dapat dibuktikan hanya dari kedua CSV; karena itu hasil inferensial dibatasi pada sampel convenience sampling yang dianalisis.
 """
     (BASE / "dokumentasi/validasi_dan_perhitungan.md").write_text(report, encoding="utf-8")
 

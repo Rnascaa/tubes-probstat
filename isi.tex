@@ -532,16 +532,13 @@ for name, values in samples.items():
 \clearpage
 \section*{Lampiran 5. Perhitungan Manual}
 
-Bagian ini disediakan untuk menyertakan hasil pemindaian perhitungan manual setelah dokumen tulisan tangan selesai dibuat. File PDF scan tidak disertakan pada tahap ini. Apabila file tersedia, simpan sebagai \texttt{lampiran/perhitungan-manual.pdf}; perintah berikut akan menyisipkannya tanpa mengubah susunan laporan lainnya.
+Uraian perhitungan manual didokumentasikan menggunakan spreadsheet karena dokumentasi tulisan tangan tidak diwajibkan. Berkas spreadsheet memuat lembar data berkode, statistika deskriptif, uji rata-rata terhadap $\mu_0=14$, uji perbandingan variansi, dan regresi linier sederhana. Rumus pada spreadsheet dapat diperiksa kembali dan tetap menggunakan dataset serta hasil analisis yang telah tervalidasi.
 
-\IfFileExists{lampiran/perhitungan-manual.pdf}{%
-  \includepdf[pages=-,pagecommand={\thispagestyle{plain}}]{lampiran/perhitungan-manual.pdf}%
-}{%
-  \begin{center}
-    \fbox{\parbox[c][3.2cm][c]{0.86\linewidth}{\centering
-      File scan perhitungan manual belum tersedia.\\
-      Bagian ini siap diisi melalui \texttt{lampiran/perhitungan-manual.pdf}.}}
-  \end{center}
-}
+\begin{center}
+  \fbox{\parbox[c][3.2cm][c]{0.86\linewidth}{\centering
+    Dokumentasi perhitungan manual tersedia dalam\\
+    \texttt{lampiran/perhitungan-manual.xlsx}.\\
+    Spreadsheet memuat formula dan substitusi numerik yang dapat diperiksa.}}
+\end{center}
 
 \endgroup

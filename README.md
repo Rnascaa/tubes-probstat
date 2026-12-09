@@ -31,7 +31,7 @@ Istilah *pengaruh* dalam judul dianalisis sebagai hubungan statistik melalui reg
 
 Phase 1 sampai Phase 7 selesai. Laporan [PDF](main.pdf) memuat analisis 108 pasangan durasi dari mahasiswa aktif berbagai perguruan tinggi dan tabel pasangan berkode. Kode, hasil terperinci, pemeriksaan, dan perintah reproduksi tercantum dalam [catatan verifikasi](analisis/2026-12-01/lanjutan/catatan-verifikasi.md).
 
-Tujuh grafik analisis telah dibuat dalam format PDF vektor dan diintegrasikan ke laporan. Workbook formula aktif telah direkalkulasi dengan LibreOffice dan menghasilkan 17/17 status validasi `LULUS`. Pemeriksaan akhir visual dan integritas ZIP dilakukan setelah kompilasi ulang. Keluaran siap kirim berada di `dist/`.
+Tujuh grafik analisis telah dibuat dalam format PDF vektor dan diintegrasikan ke laporan. Salinan raster seluruh grafik tersedia di folder khusus `gambar/png/`. Workbook formula aktif telah direkalkulasi dengan LibreOffice dan menghasilkan 17/17 status validasi `LULUS`. Pemeriksaan akhir visual dan integritas ZIP dilakukan setelah kompilasi ulang. Keluaran siap kirim berada di `dist/`.
 
 ## Alur pengerjaan tugas
 
@@ -69,7 +69,7 @@ Tahapan berikut mengikuti [spesifikasi tugas besar](docs/spek-tugas.pdf) dan ker
 | [isi.tex](isi.tex) | Isi Bab I sampai Bab IV, daftar pustaka, dan lampiran. |
 | [config.sty](config.sty) | Pengaturan font, margin, spasi, judul, daftar isi, sitasi, dan format halaman. |
 | [referensi.bib](referensi.bib) | Basis data referensi untuk daftar pustaka. |
-| [gambar/](gambar/) | Aset logo, dokumentasi survei, dan tujuh grafik analisis laporan. |
+| [gambar/](gambar/) | Aset logo, dokumentasi survei, tujuh grafik PDF laporan, dan salinan PNG pada folder khusus `gambar/png/`. |
 | [docs/spek-tugas.pdf](docs/spek-tugas.pdf) | Ketentuan dan spesifikasi tugas besar. |
 | [main.pdf](main.pdf) | PDF hasil kompilasi laporan yang tersimpan di repositori. |
 | [lampiran/perhitungan-manual.xlsx](lampiran/perhitungan-manual.xlsx) | Dokumentasi uraian perhitungan berbasis spreadsheet dengan formula yang dapat diperiksa. |

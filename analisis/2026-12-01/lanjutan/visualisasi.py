@@ -1,7 +1,9 @@
-"""Buat tujuh grafik analisis dalam format PDF vektor untuk laporan LaTeX.
+"""Buat tujuh grafik analisis dalam format PDF dan PNG.
 
-Sumber numerik hanya dataset pseudonim dan keluaran analisis terverifikasi.
-Tidak ada identitas langsung responden yang dibaca atau diekspor.
+PDF vektor dipakai oleh laporan LaTeX, sedangkan PNG disimpan di folder
+khusus untuk pratinjau dan penggunaan umum. Sumber numerik hanya dataset
+pseudonim dan keluaran analisis terverifikasi; tidak ada identitas langsung
+responden yang dibaca atau diekspor.
 """
 
 from __future__ import annotations
@@ -20,6 +22,7 @@ BASE = Path(__file__).resolve().parent
 DATA = BASE.parent / "data/data_bersih_anonim.csv"
 OUTPUT = BASE / "hasil"
 FIGURES = BASE.parents[2] / "gambar/figure"
+PNG_FIGURES = BASE.parents[2] / "gambar/png"
 INFERENCE = OUTPUT / "inferensi.json"
 
 # Pengaturan yang stabil untuk PDF LaTeX: teks tetap vektor dan font sans-serif
@@ -46,13 +49,14 @@ COLORS = {"X": "#1f77b4", "Y": "#d62728"}
 
 
 def save(fig: plt.Figure, filename: str) -> None:
+    """Simpan grafik untuk laporan (PDF) dan pratinjau (PNG 300 dpi)."""
     FIGURES.mkdir(parents=True, exist_ok=True)
-    fig.savefig(
-        FIGURES / filename,
-        format="pdf",
-        bbox_inches="tight",
-        metadata={"Creator": "visualisasi.py", "Title": filename},
-    )
+    PNG_FIGURES.mkdir(parents=True, exist_ok=True)
+    stem = Path(filename).stem
+    metadata = {"Creator": "visualisasi.py", "Title": stem}
+    for folder, suffix, options in [(FIGURES, ".pdf", {"format": "pdf"}),
+                                    (PNG_FIGURES, ".png", {"format": "png", "dpi": 300})]:
+        fig.savefig(folder / f"{stem}{suffix}", bbox_inches="tight", metadata=metadata, **options)
     plt.close(fig)
 
 
@@ -320,13 +324,18 @@ def main() -> None:
     regression(data, result)
     diagnostics(data, result)
     expected = {
-        "histogram_xy.pdf", "selang_normal.pdf", "selang_chi_kuadrat.pdf",
-        "uji_rata_rata.pdf", "distribusi_f.pdf", "regresi_xy.pdf", "diagnostik_regresi.pdf",
+        "histogram_xy", "selang_normal", "selang_chi_kuadrat",
+        "uji_rata_rata", "distribusi_f", "regresi_xy", "diagnostik_regresi",
     }
-    actual = {p.name for p in FIGURES.glob("*.pdf") if p.name in expected}
-    if actual != expected:
-        raise RuntimeError(f"Grafik tidak lengkap: {sorted(expected - actual)}")
-    print(f"Berhasil menghasilkan {len(actual)} grafik PDF vektor di {FIGURES}.")
+    actual_pdf = {p.stem for p in FIGURES.glob("*.pdf") if p.stem in expected}
+    actual_png = {p.stem for p in PNG_FIGURES.glob("*.png") if p.stem in expected}
+    if actual_pdf != expected or actual_png != expected:
+        raise RuntimeError(
+            f"Grafik tidak lengkap: PDF={sorted(expected - actual_pdf)}, "
+            f"PNG={sorted(expected - actual_png)}"
+        )
+    print(f"Berhasil menghasilkan {len(actual_pdf)} grafik PDF di {FIGURES}.")
+    print(f"Berhasil menghasilkan {len(actual_png)} grafik PNG di {PNG_FIGURES}.")
 
 
 if __name__ == "__main__":

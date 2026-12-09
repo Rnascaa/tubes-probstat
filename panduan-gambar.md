@@ -1,6 +1,6 @@
 # Panduan gambar laporan
 
-Simpan PDF setiap gambar di `gambar/figure/` dengan nama pada tabel. Posisi, nomor, dan caption mengikuti naskah. Lebar yang disarankan adalah 12,5–13 cm. LaTeX membatasi ukuran gambar ke 94% lebar bidang teks dan 43% tinggi bidang teks sambil menjaga proporsi.
+Simpan PDF setiap gambar di `gambar/figure/` dengan nama pada tabel. Salinan PNG dengan nama dasar yang sama disimpan otomatis di folder khusus `gambar/png/` pada resolusi 300 dpi untuk pratinjau atau penggunaan di luar LaTeX. Posisi, nomor, dan caption mengikuti naskah. Lebar yang disarankan adalah 12,5–13 cm. LaTeX membatasi ukuran gambar ke 94% lebar bidang teks dan 43% tinggi bidang teks sambil menjaga proporsi.
 
 | Gambar dan label | Nama berkas | Lokasi | Rancangan |
 | --- | --- | --- | --- |

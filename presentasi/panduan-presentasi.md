@@ -24,4 +24,4 @@ Deck `slide.tex` dirancang untuk presentasi sekitar **10 menit**. Angka, grafik,
 
 - `slide.tex` menggunakan rasio `aspectratio=169`.
 - Grafik memakai PDF vektor dari `gambar/figure/`; tidak ada data responden beridentitas di deck.
-- `Slide-Probstat-Kelas-RC.pdf` adalah nama keluaran lokal karena nomor kelompok tidak tercantum dalam identitas repository. Sebelum pengumpulan, ganti nama mengikuti format spesifikasi: `Slide-Probstat-[Kelas - Kelompok].pdf`.
+- Keluaran pengumpulan memakai `Slide-Probstat-RC - 3.pdf`, sesuai Kelas RC dan Kelompok 3. Arsip final menggunakan format `Tugas-Besar-Probstat-RC - 3.zip`.

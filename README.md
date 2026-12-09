@@ -1,6 +1,6 @@
 # Tugas Besar Probabilitas dan Statistika
 
-Repositori ini berisi sumber LaTeX dan PDF laporan tugas besar mata kuliah Probabilitas dan Statistika, kelas RC, Semester Ganjil 2026/2027, Program Studi Teknik Informatika, Fakultas Teknologi Industri, Institut Teknologi Sumatera.
+Repositori ini berisi sumber LaTeX dan PDF laporan tugas besar mata kuliah Probabilitas dan Statistika, Kelas RC, Kelompok 3, Semester Ganjil 2026/2027, Program Studi Teknik Informatika, Fakultas Teknologi Industri, Institut Teknologi Sumatera.
 
 Dosen pengampu: Imam Eko Wicaksono, S.Si., M.Si.
 
@@ -29,9 +29,9 @@ Istilah *pengaruh* dalam judul dianalisis sebagai hubungan statistik melalui reg
 
 ## Status pengerjaan
 
-Laporan [PDF](main.pdf) memuat analisis 108 pasangan durasi dari mahasiswa aktif berbagai perguruan tinggi dan tabel pasangan berkode. Kode, hasil terperinci, pemeriksaan, dan perintah reproduksi tercantum dalam [catatan verifikasi](analisis/2026-12-01/lanjutan/catatan-verifikasi.md).
+Phase 1 sampai Phase 7 selesai. Laporan [PDF](main.pdf) memuat analisis 108 pasangan durasi dari mahasiswa aktif berbagai perguruan tinggi dan tabel pasangan berkode. Kode, hasil terperinci, pemeriksaan, dan perintah reproduksi tercantum dalam [catatan verifikasi](analisis/2026-12-01/lanjutan/catatan-verifikasi.md).
 
-Tujuh grafik analisis telah dibuat dalam format PDF vektor dan diintegrasikan ke laporan. Pemeriksaan akhir visual dilakukan setelah kompilasi ulang.
+Tujuh grafik analisis telah dibuat dalam format PDF vektor dan diintegrasikan ke laporan. Workbook formula aktif telah direkalkulasi dengan LibreOffice dan menghasilkan 17/17 status validasi `LULUS`. Pemeriksaan akhir visual dan integritas ZIP dilakukan setelah kompilasi ulang. Keluaran siap kirim berada di `dist/`.
 
 ## Alur pengerjaan tugas
 
@@ -63,7 +63,7 @@ Tahapan berikut mengikuti [spesifikasi tugas besar](docs/spek-tugas.pdf) dan ker
 | Berkas atau folder | Fungsi |
 | --- | --- |
 | [main.tex](main.tex) | Dokumen utama yang menyatukan seluruh bagian laporan. |
-| [identitas.tex](identitas.tex) | Judul, identitas mata kuliah, anggota kelompok, dosen, dan nama variabel. |
+| [identitas.tex](identitas.tex) | Judul, identitas mata kuliah, Kelas RC, Kelompok 3, anggota kelompok, dosen, dan nama variabel. |
 | [cover.tex](cover.tex) | Tata letak sampul laporan. |
 | [kata_pengantar.tex](kata_pengantar.tex) | Teks kata pengantar. |
 | [isi.tex](isi.tex) | Isi Bab I sampai Bab IV, daftar pustaka, dan lampiran. |
@@ -75,6 +75,7 @@ Tahapan berikut mengikuti [spesifikasi tugas besar](docs/spek-tugas.pdf) dan ker
 | [lampiran/perhitungan-manual.xlsx](lampiran/perhitungan-manual.xlsx) | Dokumentasi uraian perhitungan berbasis spreadsheet dengan formula yang dapat diperiksa. |
 | [lampiran/perhitungan-manual.pdf](lampiran/perhitungan-manual.pdf) | Ekspor PDF workbook yang dilampirkan pada Lampiran 5 laporan. |
 | [analisis/2026-12-01/lanjutan/generate_perhitungan_manual.py](analisis/2026-12-01/lanjutan/generate_perhitungan_manual.py) | Generator workbook dari dataset anonim dan keluaran inferensial tervalidasi. |
+| [dist/](dist/) | Keluaran final: dua PDF sesuai spesifikasi dan arsip ZIP siap kirim. |
 | `.gitignore` | Mengecualikan folder `tmp/` dan berkas bantu kompilasi dari Git. |
 | `.gitattributes` | Menandai PDF dan PNG sebagai berkas biner. |
 
@@ -84,28 +85,30 @@ Untuk memperbarui pembahasan, sunting `isi.tex`. Identitas laporan ada di `ident
 
 Gunakan distribusi LaTeX seperti MiKTeX atau TeX Live yang menyediakan XeLaTeX dan Biber. Font Times New Roman harus tersedia karena digunakan oleh `config.sty` melalui paket `fontspec`.
 
-Jalankan generator workbook, evaluasi formula melalui LibreOffice, ekspor PDF, lalu kompilasi laporan dari folder repositori:
+Jalankan pipeline analisis, generator workbook, evaluasi formula melalui LibreOffice, ekspor PDF, dan kompilasi laporan serta slide dari folder repositori:
 
 ```sh
-python3 analisis/2026-12-01/lanjutan/generate_perhitungan_manual.py
+.venv/bin/python analisis/2026-12-01/src/analisis_deskriptif.py
+.venv/bin/python analisis/2026-12-01/tests/qa_deskriptif.py
+.venv/bin/python analisis/2026-12-01/lanjutan/analisis_inferensial.py
+.venv/bin/python analisis/2026-12-01/lanjutan/tabel_laporan.py
+.venv/bin/python analisis/2026-12-01/lanjutan/visualisasi.py
+.venv/bin/python analisis/2026-12-01/lanjutan/generate_perhitungan_manual.py
 mkdir -p /tmp/opencode/lo-recalc
 libreoffice --headless --convert-to xlsx --outdir /tmp/opencode/lo-recalc lampiran/perhitungan-manual.xlsx
 cp /tmp/opencode/lo-recalc/perhitungan-manual.xlsx lampiran/perhitungan-manual.xlsx
 libreoffice --headless --convert-to pdf --outdir lampiran lampiran/perhitungan-manual.xlsx
-
-xelatex -interaction=nonstopmode -halt-on-error main.tex
-biber main
-xelatex -interaction=nonstopmode -halt-on-error main.tex
-xelatex -interaction=nonstopmode -halt-on-error main.tex
+latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+(cd presentasi && latexmk -xelatex -interaction=nonstopmode -halt-on-error slide.tex)
 ```
 
 Hasilnya adalah `main.pdf`. Pemanggilan ulang XeLaTeX memperbarui sitasi, daftar isi, dan referensi silang setelah Biber memproses daftar pustaka.
 
 ## Keluaran pengumpulan
 
-Menurut spesifikasi, tugas dikumpulkan paling lambat **11 Desember 2026 pukul 23.59 WIB** dalam arsip `Tugas-Besar-Probstat-[Kelas - Kelompok].zip`, berisi:
+Menurut spesifikasi, tugas dikumpulkan paling lambat **11 Desember 2026 pukul 23.59 WIB** dalam arsip `Tugas-Besar-Probstat-RC - 3.zip`, berisi:
 
-- `Laporan-Tubes-Probstat-[Kelas - Kelompok].pdf`: laporan lengkap setelah data dan analisis selesai.
-- `Slide-Probstat-[Kelas - Kelompok].pdf`: slide untuk presentasi sekitar 10 menit.
+- `Laporan-Tubes-Probstat-RC - 3.pdf`: laporan lengkap setelah data dan analisis selesai.
+- `Slide-Probstat-RC - 3.pdf`: slide untuk presentasi sekitar 10 menit.
 
-Deck Beamer telah tersedia sebagai source `presentasi/slide.tex`, data makro yang dibuat dari keluaran inferensial `presentasi/slide_data.tex`, PDF hasil kompilasi `presentasi/Slide-Probstat-Kelas-RC.pdf`, dan panduan durasi `presentasi/panduan-presentasi.md`. Nomor kelompok belum tercantum dalam identitas repository, sehingga nama PDF lokal menggunakan `Kelas-RC`; sesuaikan nama sebelum pengumpulan final. Arsip ZIP belum dibuat.
+Deck Beamer tersedia sebagai source `presentasi/slide.tex`, data makro yang dibuat dari keluaran inferensial `presentasi/slide_data.tex`, dan PDF hasil kompilasi. Keluaran final dan arsip pengumpulan berada di `dist/`; arsip hanya memuat dua PDF yang diwajibkan spesifikasi.

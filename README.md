@@ -100,4 +100,4 @@ Menurut spesifikasi, tugas dikumpulkan paling lambat **11 Desember 2026 pukul 23
 - `Laporan-Tubes-Probstat-[Kelas - Kelompok].pdf`: laporan lengkap setelah data dan analisis selesai.
 - `Slide-Probstat-[Kelas - Kelompok].pdf`: slide untuk presentasi sekitar 10 menit.
 
-Sesuaikan bagian `[Kelas - Kelompok]` dengan kelas RC dan identitas kelompok saat pengumpulan. Slide presentasi dan arsip pengumpulan belum tersedia di repositori.
+Deck Beamer telah tersedia sebagai source `presentasi/slide.tex`, data makro yang dibuat dari keluaran inferensial `presentasi/slide_data.tex`, PDF hasil kompilasi `presentasi/Slide-Probstat-Kelas-RC.pdf`, dan panduan durasi `presentasi/panduan-presentasi.md`. Nomor kelompok belum tercantum dalam identitas repository, sehingga nama PDF lokal menggunakan `Kelas-RC`; sesuaikan nama sebelum pengumpulan final. Arsip ZIP belum dibuat.

@@ -1,5 +1,5 @@
 {
-  "waktu_qa_utc": "2026-12-09T08:34:28.639131+00:00",
+  "waktu_qa_utc": "2026-12-09T08:54:36.564106+00:00",
   "status": "LULUS",
   "jumlah_pemeriksaan": 9,
   "gagal": 0,
@@ -10,7 +10,7 @@
   },
   "metode": "Fraction dan statistics untuk hitungan independen; pandas untuk pembanding momen terkoreksi.",
   "sha256_program_qa": "50e5c45185163ccc7d02fd15298b4327584e4eb436aa4e0bb3dce10a257517d8",
-  "sha256_manifest_diperiksa": "ef1dfe049d806c970cc762c3f9be625e50c841e3686f824ea036fa9742f32997",
+  "sha256_manifest_diperiksa": "8279976bbd83028ab25c8324de2cc7d2d4ca779a5c61907f0551a6f77ef17bde",
   "pemeriksaan": [
     {
       "pemeriksaan": "test_01_sumber_dan_keluaran_tidak_berubah",

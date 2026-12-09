@@ -4,15 +4,19 @@
 
 Analisis memakai [dataset berkode](../data/data_bersih_anonim.csv) yang berisi 108 baris dengan kolom ID Responden, X, dan Y. Satuan kedua durasi adalah jam/7 hari. Pengulangan validasi dan perhitungan deskriptif mencocokkan seluruh pasangan dengan kedua ekspor survei. Seluruh responden tercatat aktif dan setuju berpartisipasi. Normalisasi dua sel sumber menyelaraskan format untuk satu nilai 10,5, dengan nol perubahan numerik, imputasi, atau penghapusan. Nol, nilai ekstrem yang layak secara waktu, dan pasangan durasi yang kebetulan sama tetap dipakai. Bukti serta rincian perhitungan ada di [validasi awal](../dokumentasi/validasi_dan_perhitungan.md).
 
-Jalankan dari folder utama repositori.
+Jalankan dari folder utama repositori. Pada Linux, gunakan `python`/`.venv/bin/python` yang menunjuk Python 3.12 atau versi yang cocok dengan pin paket. Urutan berikut membangun keluaran analisis, tabel laporan, dan grafik:
 
-```powershell
+```sh
 python -m pip install -r analisis/2026-12-01/requirements.txt
 python analisis/2026-12-01/src/analisis_deskriptif.py
 python analisis/2026-12-01/tests/qa_deskriptif.py
 python analisis/2026-12-01/lanjutan/analisis_inferensial.py
 python analisis/2026-12-01/lanjutan/tabel_laporan.py
+python analisis/2026-12-01/lanjutan/visualisasi.py
+latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 ```
+
+Lingkungan build yang diuji pada audit ini: Python 3.12.16, NumPy 2.5.0, pandas 3.0.3, SciPy 1.18.0, statsmodels 0.15.0, Matplotlib 3.11.2, PyMuPDF 1.28.2, XeTeX/TeX Live 2025, Biber 2.21, dan latexmk 4.87. Ekspor sumber beridentitas pada `docs/` harus tersedia secara lokal untuk tahap validasi deskriptif, tetapi tidak dilacak Git.
 
 Tahap validasi ulang memerlukan dua ekspor sumber lokal. Dua perintah terakhir memakai dataset berkode dan keluaran deskriptif. Setelah menjalankan analisis pada data yang berubah, periksa ulang keputusan metodologis, contoh prediksi, dan angka dalam narasi. Tabel yang dihasilkan ulang memakai angka hasil eksekusi terbaru.
 
@@ -34,12 +38,12 @@ Pertahankan ekspor beridentitas dalam arsip lokal tim yang terbatas. Berkas bera
 | Analisis | Keputusan dan pemeriksaan |
 | --- | --- |
 | Rata-rata dan variansi | Selang 90% dan 95% memakai pendekatan normal dengan galat baku sampel dan pembanding Student-t dengan 107 derajat kebebasan. Variansi memakai selang chi-kuadrat dengan 107 derajat kebebasan dan pembanding bootstrap persentil dari 20.000 ulangan, dengan seed 20261201. Kemencengan dan hasil Shapiro–Wilk, terutama untuk X, membatasi interpretasi cakupan metode klasik. Bootstrap mewarisi keterbatasan sampel sukarela dan independensi. |
-| Uji rata-rata | Tolok ukur hipotetis μ₀=14 jam per minggu, setara dengan 14 jam/7 hari atau 2 jam sehari selama tujuh hari. Nilai tersebut bukan standar akademik resmi dan dipakai sebagai skenario pembanding untuk tiga arah pengujian. Uji Student-t satu sampel memberi nilai-p 0,8909 untuk kiri, 0,1091 untuk kanan, dan 0,2181 untuk dua arah. Semua keputusan gagal menolak H₀ pada taraf 10%, 5%, dan 1%. |
+| Uji rata-rata | Tolok ukur hipotetis μ₀=14 jam/7 hari, setara dengan 2 jam sehari selama tujuh hari. Nilai tersebut bukan standar akademik resmi dan dipakai sebagai skenario pembanding untuk tiga arah pengujian. Uji Student-t satu sampel memberi nilai-p 0,8909 untuk kiri, 0,1091 untuk kanan, dan 0,2181 untuk dua arah. Semua keputusan gagal menolak H₀ pada taraf 10%, 5%, dan 1%. |
 | Uji variansi | Median X sebesar 3 jam/7 hari membagi data menjadi 59 dan 49 responden. Enam jawaban tepat pada median masuk kelompok 1. Uji F memakai rasio variansi Y kelompok 1 terhadap kelompok 2, yaitu 0,6944, dengan df (58, 48) dan nilai-p 0,1841. Kedua taraf gagal menolak H₀. Brown–Forsythe menghasilkan nilai-p 0,6627. Shapiro–Wilk memberi bukti penyimpangan dari normalitas di kedua kelompok. |
 | Regresi | Kemiringan 0,3016, korelasi 0,2634, dan R² 0,0694. Uji t klasik memberi nilai-p 0,0059 dan HC3 memberi 0,1128. Prediksi interpolasi pada X = 14 adalah 17,5091 dan ekstrapolasi pada X = 90 adalah 40,4273 jam/7 hari. |
 | Diagnostik | Shapiro–Wilk residual memberi nilai-p 2,27 × 10⁻⁶. Breusch–Pagan versi Koenker memberi 0,0131 dan RESET dengan HC3 memberi 0,4766. Tujuh pengamatan melewati ambang Cook 4/108. Kemiringan sesudah mengecualikan sementara R032 adalah 0,4405 dengan nilai-p HC3 0,0333. Setelah mengecualikan seluruh pengamatan bertanda Cook, kemiringannya 0,1063 dengan nilai-p 0,3665. Model utama tetap memakai seluruh 108 pasangan. |
 
-Keputusan metodologis final project: populasi sasaran adalah mahasiswa aktif perguruan tinggi di Indonesia; sampel adalah 108 mahasiswa aktif dari berbagai perguruan tinggi; pengumpulan data menggunakan kuesioner daring Google Forms; teknik sampling adalah non-probability sampling dengan pendekatan convenience sampling. Nilai pembanding final adalah μ₀=14 jam per minggu sebagai tolok ukur hipotetis, bukan standar akademik resmi atau ketentuan beban SKS. Keputusan ini telah difinalkan untuk laporan dan seluruh hasil analisis.
+Keputusan metodologis final project: populasi sasaran adalah mahasiswa aktif perguruan tinggi di Indonesia; sampel adalah 108 mahasiswa aktif dari berbagai perguruan tinggi; pengumpulan data menggunakan kuesioner daring Google Forms; teknik sampling adalah non-probability sampling dengan pendekatan convenience sampling. Nilai pembanding final adalah μ₀=14 jam/7 hari sebagai tolok ukur hipotetis, bukan standar akademik resmi atau ketentuan beban SKS. Keputusan ini telah difinalkan untuk laporan dan seluruh hasil analisis.
 
 Pengukuran berlangsung selama satu pekan per responden dengan pelaporan durasi mandiri. Kesalahan ingatan, pembulatan, atau lingkungan akademik yang sama dapat memengaruhi jawaban. Non-probability sampling membatasi generalisasi ke seluruh mahasiswa aktif perguruan tinggi di Indonesia. Desain observasional dan regresi tanpa manipulasi variabel membatasi inferensi kausal; hasil regresi hanya ditafsirkan sebagai asosiasi.
 
@@ -58,7 +62,7 @@ Pengukuran berlangsung selama satu pekan per responden dengan pelaporan durasi m
 ## Status finalisasi metodologis
 
 - [x] Tujuh grafik PDF vektor dipasang, diperiksa secara visual, dan laporan dikompilasi ulang setelah pemasangan.
-- [x] Nilai pembanding final μ₀=14 jam per minggu ditetapkan sebagai tolok ukur hipotetis, bukan standar akademik resmi atau ketentuan beban SKS.
+- [x] Nilai pembanding final μ₀=14 jam/7 hari ditetapkan sebagai tolok ukur hipotetis, bukan standar akademik resmi atau ketentuan beban SKS.
 - [x] Uraian perhitungan manual didokumentasikan menggunakan spreadsheet `lampiran/perhitungan-manual.xlsx`; dokumentasi tulisan tangan tidak diwajibkan dan tidak menjadi prasyarat laporan.
 - [x] Pemilihan μ₀, populasi, sampel, teknik sampling, dan bentuk dokumentasi perhitungan telah difinalkan.
 

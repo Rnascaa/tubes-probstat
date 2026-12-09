@@ -111,7 +111,9 @@ def main():
         "BarisIntervalNormal": means, "BarisIntervalStudent": student,
         "BarisIntervalVariansi": variances, "BarisUjiRataRata": mean_tests,
         "BarisKelompok": group_stats, "BarisUjiF": f_tests,
-        "BarisUjiKoefisien": model_tests, "BarisNormalitas": normality,
+        "BarisUjiKoefisien": [[row[0], row[1], 106 if row[0] == "Klasik" else row[1] - 2, *row[2:]]
+                              for row in model_tests],
+        "BarisNormalitas": normality,
     }
     line = "% Dihasilkan oleh tabel_laporan.py.\n"
     (OUTPUT / "tabel_laporan.tex").write_text(

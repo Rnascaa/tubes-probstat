@@ -17,6 +17,8 @@
 *.synctex.gz
 *.toc
 *.xdv
+*.bbl-SAVE-ERROR
+*.bcf-SAVE-ERROR
 
 # Arsip survei yang memuat identitas responden.
 /docs/* - Responden.csv

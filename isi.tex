@@ -17,7 +17,7 @@ Berdasarkan konteks penggunaan waktu mahasiswa tersebut, penelitian ini mengajuk
 
 \begin{enumerate}
   \item Bagaimana sebaran kedua durasi dan selang rata-rata serta variansinya pada tingkat kepercayaan 90\% dan 95\%?
-  \item Bagaimana hasil uji rata-rata waktu belajar terhadap tolok ukur hipotetis $\mu_0=14$ jam per minggu untuk tiga arah uji pada tingkat kepercayaan 90\%, 95\%, dan 99\%?
+  \item Bagaimana hasil uji rata-rata waktu belajar terhadap tolok ukur hipotetis $\mu_0=14$ jam/7 hari untuk tiga arah uji pada tingkat kepercayaan 90\%, 95\%, dan 99\%?
   \item Apakah variansi waktu belajar mandiri berbeda antara dua kelompok yang dibentuk menurut durasi bermain game?
   \item Bagaimana arah dan kekuatan hubungan linier kedua durasi, prediksi waktu belajar, serta kaitan regresi dengan hasil pengujian lain?
 \end{enumerate}
@@ -63,23 +63,23 @@ Pembersihan terbatas pada penyeragaman penulisan $10{,}5$ pada dua sel sumber un
 
 \subsection{Statistika Deskriptif dan Penaksiran Parameter}
 
-Rata-rata, median, modus, dan kuartil menggambarkan pemusatan data. Simpangan baku, variansi sampel dengan pembagi $n-1$, serta rentang dan rentang antarkuartil (\textit{interquartile range}, IQR) menggambarkan penyebarannya. Kuartil menggunakan interpolasi linear tipe 7. Kemencengan Fisher--Pearson dan \textit{excess kurtosis} Fisher dihitung dengan koreksi bias. Batas Tukey $Q_1-1{,}5\,\mathrm{IQR}$ dan $Q_3+1{,}5\,\mathrm{IQR}$ digunakan untuk menandai nilai ekstrem secara deskriptif.
+Rata-rata, median, modus, dan kuartil menggambarkan pemusatan data. Simpangan baku, variansi sampel dengan pembagi $n-1$, serta rentang dan rentang antarkuartil (\textit{interquartile range}, IQR) menggambarkan penyebarannya. Kuartil menggunakan interpolasi linear tipe 7. Kemencengan Fisher--Pearson dan \textit{excess kurtosis} Fisher dihitung dengan koreksi bias \parencite{walpole2016probability,devore2015probability}. Batas Tukey $Q_1-1{,}5\,\mathrm{IQR}$ dan $Q_3+1{,}5\,\mathrm{IQR}$ digunakan untuk menandai nilai ekstrem secara deskriptif.
 
 Selang rata-rata dihitung dengan pendekatan normal sampel besar menggunakan simpangan baku sampel $s$ untuk menaksir simpangan baku populasi $\sigma$. Sebagai pembanding, selang Student-$t$ menggunakan $n-1$ derajat kebebasan. Selang variansi memakai distribusi chi-kuadrat dengan $n-1$ derajat kebebasan \parencite{montgomery2018applied}. Pembanding variansi memakai persentil \textit{bootstrap} dari 20.000 pengambilan ulang $n$ pasangan responden dengan pengembalian. Seluruh tingkat kepercayaan diperlakukan sebagai tingkat kepercayaan nominal karena teknik non-probability sampling tidak menjamin keterwakilan populasi, sedangkan asumsi statistik juga perlu diperhitungkan.
 
 \subsection{Pengujian Rata-Rata}
 
-Uji Student-$t$ satu sampel membandingkan rata-rata $Y$ dengan tolok ukur hipotetis $\mu_0=14$ jam per minggu, yang secara operasional setara dengan 14 jam selama tujuh hari atau dua jam per hari. Nilai ini digunakan sebagai skenario pembanding dan bukan standar akademik resmi. Pengujian memakai rata-rata dan galat baku yang sama dengan penaksiran parameter. Keputusan dari wilayah penolakan diperiksa kembali dengan membandingkan nilai-$p$ dengan taraf signifikansi.
+Uji Student-$t$ satu sampel membandingkan rata-rata $Y$ dengan tolok ukur hipotetis $\mu_0=14$ jam/7 hari, yang setara dengan dua jam per hari selama tujuh hari \parencite{hogg2019introduction,ross2020introduction}. Nilai ini digunakan sebagai skenario pembanding dan bukan standar akademik resmi. Pengujian memakai rata-rata dan galat baku yang sama dengan penaksiran parameter. Keputusan dari wilayah penolakan diperiksa kembali dengan membandingkan nilai-$p$ dengan taraf signifikansi.
 
 \subsection{Pembagian Kelompok dan Perbandingan Variansi}
 
-Median $X$ membatasi kelompok 1 ($X\leq \operatorname{median}(X)$) dan kelompok 2 ($X>\operatorname{median}(X)$). Rasio variansi $Y$ kelompok 1 terhadap kelompok 2 diuji dua arah dengan distribusi $F$. Uji Levene berpusat median menggunakan simpangan mutlak dari median setiap kelompok sebagai pembanding yang lebih tahan terhadap penyimpangan dari normalitas \parencite{brown1974robust}.
+Median $X$ membatasi kelompok 1 ($X\leq \operatorname{median}(X)$) dan kelompok 2 ($X>\operatorname{median}(X)$). Rasio variansi $Y$ kelompok 1 terhadap kelompok 2 diuji dua arah dengan distribusi $F$. Uji Brown--Forsythe, yaitu uji Levene yang berpusat pada median, menggunakan simpangan mutlak dari median setiap kelompok sebagai pembanding yang lebih tahan terhadap penyimpangan dari normalitas \parencite{brown1974robust}.
 
 \subsection{Regresi dan Diagnostik}
 
-Seluruh pasangan digunakan untuk membentuk garis kuadrat terkecil $\widehat Y=a+bX$. Korelasi Pearson dan $R^2$ merangkum hubungan linier sampel. Uji $t$ dua arah pada taraf 5\% menguji kemiringan populasi. Galat baku HC3 digunakan sebagai pembanding ketika variansi residual diduga tidak konstan.
+Seluruh pasangan digunakan untuk membentuk garis kuadrat terkecil $\widehat Y=a+bX$. Korelasi Pearson dan $R^2$ merangkum hubungan linier sampel. Uji $t$ dua arah pada taraf 5\% menguji kemiringan populasi. Galat baku HC3 digunakan sebagai pembanding ketika variansi residual diduga tidak konstan \parencite{navidi2020statistics}.
 
-Uji Shapiro--Wilk memeriksa normalitas kedua variabel, $Y$ per kelompok, dan residual. Uji Breusch--Pagan versi Koenker menilai homoskedastisitas. Uji RESET dengan galat baku HC3 memeriksa tambahan suku kuadrat dan kubik dari nilai taksiran. Jarak Cook, \textit{leverage}, dan residual terstudentisasi eksternal menandai pengamatan yang perlu diperiksa. Analisis sensitivitas menghitung ulang model setelah mengecualikan pengamatan tertentu secara sementara. Independensi dinilai dari desain survei karena pengisian dilakukan per mahasiswa dan kemungkinan ketergantungan antarmahasiswa masih terbuka.
+Uji Shapiro--Wilk memeriksa normalitas kedua variabel, $Y$ per kelompok, dan residual. Uji Breusch--Pagan versi Koenker menilai homoskedastisitas. Uji RESET dengan galat baku HC3 memeriksa tambahan suku kuadrat dan kubik dari nilai taksiran. Jarak Cook, \textit{leverage}, dan residual terstudentisasi eksternal menandai pengamatan yang perlu diperiksa \parencite{ross2020introduction}. Analisis sensitivitas menghitung ulang model setelah mengecualikan pengamatan tertentu secara sementara. Independensi dinilai dari desain survei karena pengisian dilakukan per mahasiswa dan kemungkinan ketergantungan antarmahasiswa masih terbuka.
 
 \addtocontents{toc}{\protect\addvspace{\baselineskip}}
 \chapter{HASIL DAN PEMBAHASAN}
@@ -307,9 +307,9 @@ Uji dua arah membandingkan $H_0\colon\beta_1=0$ dengan $H_1\colon\beta_1\neq0$. 
   \centering
   \small
   \setlength{\tabcolsep}{4pt}
-  \begin{tabularx}{\linewidth}{|L|c|c|c|c|c|c|}
+  \begin{tabularx}{\linewidth}{|L|c|c|c|c|c|c|c|}
     \hline
-    \textbf{Model} & \textbf{$n$} & \textbf{$b$} & \textbf{$SE(b)$} & \textbf{$t$} & \textbf{Nilai-$p$} & \textbf{Selang 95\%} \\ \hline
+    \textbf{Model} & \textbf{$n$} & \textbf{$\nu$} & \textbf{$b$} & \textbf{$SE(b)$} & \textbf{$t$} & \textbf{Nilai-$p$} & \textbf{Selang 95\%} \\ \hline
     \BarisUjiKoefisien
   \end{tabularx}
   \caption{Uji kemiringan klasik, dengan HC3, dan pada analisis sensitivitas}
@@ -350,7 +350,7 @@ Empat kesimpulan berikut menjawab rumusan masalah berdasarkan hasil analisis ter
 
 \begin{enumerate}
   \item Di antara 108 responden, durasi bermain game rata-rata $7{,}8287$ jam/7 hari dan waktu belajar mandiri rata-rata $15{,}6481$ jam/7 hari. Simpangan bakunya masing-masing $12{,}0761$ dan $13{,}8269$ jam/7 hari. Kedua sebaran menceng ke kanan. Selang normal 95\% adalah $[5{,}5512\,;\,10{,}1062]$ untuk rata-rata $X$ dan $[13{,}0404\,;\,18{,}2559]$ untuk rata-rata $Y$. Selang variansi 90\% dan 95\% menunjukkan kepekaan terhadap metode, terutama untuk $X$.
-  \item Uji rata-rata waktu belajar terhadap tolok ukur hipotetis $\mu_0=14$ jam per minggu atau 14 jam/7 hari gagal menolak $H_0$ pada tingkat kepercayaan 90\%, 95\%, dan 99\% untuk masing-masing pengujian arah kiri, arah kanan, dan dua arah. Nilai pembanding ini bukan standar akademik resmi.
+  \item Uji rata-rata waktu belajar terhadap tolok ukur hipotetis $\mu_0=14$ jam/7 hari gagal menolak $H_0$ pada tingkat kepercayaan 90\%, 95\%, dan 99\% untuk masing-masing pengujian arah kiri, arah kanan, dan dua arah. Nilai pembanding ini bukan standar akademik resmi.
   \item Variansi waktu belajar pada kelompok $X\leq3$ dan $X>3$ berturut-turut $154{,}5453$ dan $222{,}5646$ $(\text{jam/7 hari})^2$. Uji $F$ dua arah pada taraf 5\% dan 1\% serta pembanding Brown--Forsythe memberi bukti yang belum cukup untuk menyimpulkan perbedaan variansi.
   \item Model $\widehat Y=13{,}2874+0{,}3016X$ menunjukkan asosiasi linier positif lemah ($r=0{,}2634$ dan $R^2=0{,}0694$). Kemiringan signifikan berdasarkan uji klasik, sedangkan pembanding HC3 tidak signifikan pada taraf 5\%. Nilai prediksi di luar rentang data merupakan ekstrapolasi. Desain survei membatasi penafsiran pada asosiasi dan membatasi generalisasi ke mahasiswa di luar sampel.
 \end{enumerate}
@@ -400,7 +400,7 @@ Empat kesimpulan berikut menjawab rumusan masalah berdasarkan hasil analisis ter
 \]
 Sebagai contoh, untuk $X$ diperoleh $m_2=144{,}4822$, $m_3=5168{,}2586$, dan $m_4=342972{,}7031$. Substitusi dengan $n=108$ menghasilkan $G_1=3{,}0180$ dan $G_2=14{,}1306$.
 
-\textbf{Brown--Forsythe.} Setiap $Y_{ij}$ ditransformasi menjadi $Z_{ij}=|Y_{ij}-\widetilde{Y}_j|$, dengan median kelompok masing-masing 10 dan 14. Rasio kuadrat tengah antarkelompok terhadap kuadrat tengah dalam kelompok dari ANOVA satu arah atas $Z$ menghasilkan statistik $0{,}1914$.
+\textbf{Brown--Forsythe.} Setiap $Y_{ij}$ ditransformasi menjadi $Z_{ij}=|Y_{ij}-\widetilde{Y}_j|$, dengan median kelompok masing-masing 10 dan 14. Rasio kuadrat tengah antarkelompok terhadap kuadrat tengah dalam kelompok dari ANOVA satu arah atas $Z$ menghasilkan statistik $F(1,106)=0{,}1914$.
 
 \textbf{Jarak Cook dan HC3.} Jika $e_i=Y_i-\widehat Y_i$, $h_{ii}$ adalah \textit{leverage}, dan terdapat dua koefisien, jarak Cook dihitung dengan
 \[
@@ -416,7 +416,11 @@ Galat baku HC3 adalah akar elemen diagonal yang sesuai dengan koefisien. Untuk k
 
 \section*{Lampiran 3. Dokumentasi Survei}
 
-Survei menerima 108 jawaban pada 23 sampai 27 November 2026. Seluruh responden tercatat sebagai mahasiswa aktif dan menyetujui partisipasi. Dokumentasi visual pada lampiran memperlihatkan instrumen, jumlah jawaban, dan struktur rekap durasi yang digunakan untuk memeriksa sumber data. Gambar dokumentasi telah dipotong dan ditinjau agar tidak menampilkan nama, alamat surel, nomor induk, cap waktu, atau tautan yang dapat mengidentifikasi responden. Tautan pengisian tidak dicantumkan dalam laporan untuk membatasi penyebaran instrumen dan data sumber.
+Survei menerima 108 jawaban pada 23 sampai 27 November 2026. Seluruh responden tercatat sebagai mahasiswa aktif dan menyetujui partisipasi.
+
+Dokumentasi visual pada lampiran memperlihatkan instrumen, jumlah jawaban, dan struktur rekap durasi yang digunakan untuk memeriksa sumber data. Gambar telah dipotong dan ditinjau agar tidak menampilkan nama, alamat surel, nomor induk, cap waktu, atau tautan yang dapat mengidentifikasi responden. Tautan pengisian tidak dicantumkan dalam laporan untuk membatasi penyebaran instrumen dan data sumber.
+
+\emph{Catatan privasi.} Tabel pasangan pada Lampiran 1 menggunakan ID berkode yang tidak memuat nama, alamat surel, atau nomor induk. Penyajian tingkat baris dipertahankan untuk memenuhi ketentuan data sampel; penggunaannya tetap dibatasi pada tujuan akademik laporan dan tidak boleh dipadankan dengan rekap beridentitas.
 
 \begingroup
 \renewcommand{\thefigure}{A.\arabic{figure}}

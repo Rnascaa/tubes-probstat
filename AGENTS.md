@@ -13,7 +13,7 @@ This repository contains an Indonesian probability and statistics report about g
 
 ## Build, Test, and Development Commands
 
-Install MiKTeX or TeX Live with XeLaTeX and Biber, and ensure Times New Roman is available. Run from the repository root:
+Install MiKTeX or TeX Live with XeLaTeX and Biber, and ensure Times New Roman is available. The tested environment used Python 3.12.16 with the pinned packages in `analisis/2026-12-01/requirements.txt`, XeTeX/TeX Live 2025 (XeTeX 3.141592653-2.6-0.999997), Biber 2.21, and latexmk 4.87. Run from the repository root:
 
 ```sh
 xelatex -interaction=nonstopmode -halt-on-error main.tex

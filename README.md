@@ -73,6 +73,8 @@ Tahapan berikut mengikuti [spesifikasi tugas besar](docs/spek-tugas.pdf) dan ker
 | [docs/spek-tugas.pdf](docs/spek-tugas.pdf) | Ketentuan dan spesifikasi tugas besar. |
 | [main.pdf](main.pdf) | PDF hasil kompilasi laporan yang tersimpan di repositori. |
 | [lampiran/perhitungan-manual.xlsx](lampiran/perhitungan-manual.xlsx) | Dokumentasi uraian perhitungan berbasis spreadsheet dengan formula yang dapat diperiksa. |
+| [lampiran/perhitungan-manual.pdf](lampiran/perhitungan-manual.pdf) | Ekspor PDF workbook yang dilampirkan pada Lampiran 5 laporan. |
+| [analisis/2026-12-01/lanjutan/generate_perhitungan_manual.py](analisis/2026-12-01/lanjutan/generate_perhitungan_manual.py) | Generator workbook dari dataset anonim dan keluaran inferensial tervalidasi. |
 | `.gitignore` | Mengecualikan folder `tmp/` dan berkas bantu kompilasi dari Git. |
 | `.gitattributes` | Menandai PDF dan PNG sebagai berkas biner. |
 
@@ -82,9 +84,15 @@ Untuk memperbarui pembahasan, sunting `isi.tex`. Identitas laporan ada di `ident
 
 Gunakan distribusi LaTeX seperti MiKTeX atau TeX Live yang menyediakan XeLaTeX dan Biber. Font Times New Roman harus tersedia karena digunakan oleh `config.sty` melalui paket `fontspec`.
 
-Jalankan perintah berikut secara berurutan dari folder repositori:
+Jalankan generator workbook, evaluasi formula melalui LibreOffice, ekspor PDF, lalu kompilasi laporan dari folder repositori:
 
 ```sh
+python3 analisis/2026-12-01/lanjutan/generate_perhitungan_manual.py
+mkdir -p /tmp/opencode/lo-recalc
+libreoffice --headless --convert-to xlsx --outdir /tmp/opencode/lo-recalc lampiran/perhitungan-manual.xlsx
+cp /tmp/opencode/lo-recalc/perhitungan-manual.xlsx lampiran/perhitungan-manual.xlsx
+libreoffice --headless --convert-to pdf --outdir lampiran lampiran/perhitungan-manual.xlsx
+
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 biber main
 xelatex -interaction=nonstopmode -halt-on-error main.tex

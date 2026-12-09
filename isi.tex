@@ -534,15 +534,12 @@ for name, values in samples.items():
 \end{lstlisting}
 
 \clearpage
-\section*{Lampiran 5. Perhitungan Manual}
+\section*{Lampiran 5. Uraian Perhitungan Manual}
 
-Uraian perhitungan manual didokumentasikan menggunakan spreadsheet karena dokumentasi tulisan tangan tidak diwajibkan. Berkas spreadsheet memuat lembar data berkode, statistika deskriptif, uji rata-rata terhadap $\mu_0=14$, uji perbandingan variansi, dan regresi linier sederhana. Rumus pada spreadsheet dapat diperiksa kembali dan tetap menggunakan dataset serta hasil analisis yang telah tervalidasi.
+Uraian perhitungan manual didokumentasikan menggunakan spreadsheet karena dokumentasi tulisan tangan tidak diwajibkan. Berkas sumber \texttt{lampiran/perhitungan-manual.xlsx} memuat formula aktif, substitusi nilai numerik, dan tabel bantu berbasis 108 pasangan data anonim. Versi PDF berikut dilampirkan agar uraian dapat diaudit langsung pada laporan.
 
-\begin{center}
-  \fbox{\parbox[c][3.2cm][c]{0.86\linewidth}{\centering
-    Dokumentasi perhitungan manual tersedia dalam\\
-    \texttt{lampiran/perhitungan-manual.xlsx}.\\
-    Spreadsheet memuat formula dan substitusi numerik yang dapat diperiksa.}}
-\end{center}
+Lembar yang disertakan mencakup dataset anonim, tabel bantu, statistika deskriptif, selang parameter rata-rata dan variansi, uji rata-rata satu arah dan dua arah terhadap $\mu_0=14$, pembagian kelompok, uji F dan Brown--Forsythe, korelasi Pearson, regresi linier, prediksi, uji-t kemiringan, serta validasi silang dengan keluaran Python tervalidasi. Fungsi statistik bawaan spreadsheet digunakan sebagai pemeriksaan tambahan; hasil utama tetap ditautkan melalui formula antarsel.
+
+\includepdf[pages=-,fitpaper=true,pagecommand={}]{lampiran/perhitungan-manual.pdf}
 
 \endgroup

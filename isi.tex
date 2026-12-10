@@ -533,22 +533,173 @@ for name, values in samples.items():
     )
 \end{lstlisting}
 
-% Lampiran 5 ditangguhkan sementara agar workbook dapat disunting manual.
-% Setelah penyuntingan selesai, aktifkan kembali blok berikut, ekspor
-% lampiran/perhitungan-manual.xlsx ke PDF, lalu kompilasi ulang laporan.
-%\clearpage
-%\section*{Lampiran 5. Uraian Perhitungan Manual}
-%
-%Uraian perhitungan manual didokumentasikan menggunakan spreadsheet karena
-%dokumentasi tulisan tangan tidak diwajibkan. Berkas kerja
-%\texttt{lampiran/perhitungan-manual.xlsx} mencakup formula aktif, substitusi
-%nilai numerik, dan tabel bantu berbasis 108 pasangan data anonim.
-%
-%Lembar kerja tersebut mencakup dataset anonim, tabel bantu, statistika
-%deskriptif, selang parameter rata-rata dan variansi, uji rata-rata satu arah
-%dan dua arah terhadap $\mu_0=14$, pembagian kelompok, uji F dan
-%Brown--Forsythe, korelasi Pearson, regresi linier, prediksi, uji-t
-%kemiringan, serta validasi silang dengan keluaran Python tervalidasi.
-%\includepdf[pages=-,fitpaper=true,pagecommand={}]{lampiran/perhitungan-manual.pdf}
-
 \endgroup
+
+\clearpage
+\section*{Lampiran 5. Uraian Perhitungan Manual}
+
+Lampiran ini menguraikan perhitungan setiap tahap analisis secara berurutan, mulai dari jumlah dasar sampai uji kemiringan regresi. Semua jumlah dihitung dari 108 pasangan data berkode pada Lampiran~1. Nilai kuantil distribusi $t$, $\chi^2$, dan $F$ untuk derajat bebas 106, 107, serta $(58,48)$ tidak tersedia pada tabel cetak umum sehingga diambil dari fungsi kuantil yang sama dengan Lampiran~4. Hasil antara ditulis dengan empat desimal, sedangkan hasil akhir dihitung dari angka sebelum pembulatan. Satuan $X$ dan $Y$ adalah jam/7 hari.
+
+\subsection*{A. Jumlah Dasar dan Jumlah Kuadrat Terkoreksi}
+
+\begin{center}
+  \small
+  \begin{tabular}{|l|r|l|r|}
+    \hline
+    \textbf{Besaran} & \textbf{Nilai} & \textbf{Besaran} & \textbf{Nilai} \\ \hline
+    $n$ & 108 & $\sum X_i^2$ & $22223{,}25$ \\ \hline
+    $\sum X_i$ & $845{,}5$ & $\sum Y_i^2$ & 46902 \\ \hline
+    $\sum Y_i$ & 1690 & $\sum X_iY_i$ & 17936 \\ \hline
+  \end{tabular}
+\end{center}
+
+\begin{align*}
+  S_{XX} &= \sum X_i^2-\frac{\left(\sum X_i\right)^2}{n}
+          = 22223{,}25-\frac{845{,}5^2}{108}
+          = 22223{,}25-6619{,}1690
+          = 15604{,}0810,\\
+  S_{YY} &= \sum Y_i^2-\frac{\left(\sum Y_i\right)^2}{n}
+          = 46902-\frac{1690^2}{108}
+          = 46902-26445{,}3704
+          = 20456{,}6296,\\
+  S_{XY} &= \sum X_iY_i-\frac{\sum X_i\sum Y_i}{n}
+          = 17936-\frac{(845{,}5)(1690)}{108}
+          = 17936-13230{,}5093
+          = 4705{,}4907.
+\end{align*}
+
+\subsection*{B. Statistika Deskriptif}
+
+\begin{align*}
+  \bar X &= \frac{845{,}5}{108} = 7{,}8287, &
+  \bar Y &= \frac{1690}{108} = 15{,}6481,\\
+  s_X^2 &= \frac{S_{XX}}{n-1} = \frac{15604{,}0810}{107} = 145{,}8325, &
+  s_Y^2 &= \frac{S_{YY}}{n-1} = \frac{20456{,}6296}{107} = 191{,}1835,\\
+  s_X &= \sqrt{145{,}8325} = 12{,}0761, &
+  s_Y &= \sqrt{191{,}1835} = 13{,}8269.
+\end{align*}
+Nilai minimum dan maksimum $X$ adalah 0 dan 84 sehingga rentangnya 84. Untuk $Y$, nilai minimum 0 dan maksimum 70 sehingga rentangnya 70.
+
+\subsection*{C. Selang Kepercayaan Rata-Rata}
+
+Selang Student-$t$ berbentuk $\bar z\pm t_{\alpha/2;\,n-1}\,s/\sqrt n$ dengan $\sqrt{108}=10{,}3923$. Galat baku rata-rata adalah
+\[
+  SE_X=\frac{12{,}0761}{10{,}3923}=1{,}1620,
+  \qquad
+  SE_Y=\frac{13{,}8269}{10{,}3923}=1{,}3305.
+\]
+Dengan $t_{0{,}05;\,107}=1{,}6592$ dan $t_{0{,}025;\,107}=1{,}9824$, galat estimasi $E=t\cdot SE$ dan selangnya adalah sebagai berikut.
+
+\begin{center}
+  \small
+  \begin{tabular}{|c|c|l|c|}
+    \hline
+    \textbf{Variabel} & \textbf{Tingkat} & \textbf{Galat estimasi $E$} & \textbf{Selang $\bar z\pm E$} \\ \hline
+    $X$ & 90\% & $1{,}6592\times1{,}1620=1{,}9281$ & $[5{,}9007;\ 9{,}7568]$ \\ \hline
+    $X$ & 95\% & $1{,}9824\times1{,}1620=2{,}3036$ & $[5{,}5251;\ 10{,}1323]$ \\ \hline
+    $Y$ & 90\% & $1{,}6592\times1{,}3305=2{,}2076$ & $[13{,}4406;\ 17{,}8557]$ \\ \hline
+    $Y$ & 95\% & $1{,}9824\times1{,}3305=2{,}6376$ & $[13{,}0106;\ 18{,}2857]$ \\ \hline
+  \end{tabular}
+\end{center}
+
+\subsection*{D. Selang Kepercayaan Variansi}
+
+Selang variansi berbentuk
+\[
+  \left[\frac{(n-1)s^2}{\chi^2_{\alpha/2;\,n-1}},\ \frac{(n-1)s^2}{\chi^2_{1-\alpha/2;\,n-1}}\right],
+\]
+dengan $(n-1)s^2$ sama dengan $S_{XX}$ atau $S_{YY}$. Untuk 107 derajat bebas, $\chi^2_{0{,}05}=132{,}1444$ dan $\chi^2_{0{,}95}=84{,}1273$ pada tingkat 90\%, sedangkan $\chi^2_{0{,}025}=137{,}5167$ dan $\chi^2_{0{,}975}=80{,}2668$ pada tingkat 95\%.
+
+\begin{center}
+  \small
+  \begin{tabular}{|c|c|l|c|}
+    \hline
+    \textbf{Variabel} & \textbf{Tingkat} & \textbf{Substitusi} & \textbf{Selang $\sigma^2$} \\ \hline
+    $X$ & 90\% & $15604{,}0810/132{,}1444$;\ $15604{,}0810/84{,}1273$ & $[118{,}0835;\ 185{,}4817]$ \\ \hline
+    $X$ & 95\% & $15604{,}0810/137{,}5167$;\ $15604{,}0810/80{,}2668$ & $[113{,}4704;\ 194{,}4027]$ \\ \hline
+    $Y$ & 90\% & $20456{,}6296/132{,}1444$;\ $20456{,}6296/84{,}1273$ & $[154{,}8051;\ 243{,}1627]$ \\ \hline
+    $Y$ & 95\% & $20456{,}6296/137{,}5167$;\ $20456{,}6296/80{,}2668$ & $[148{,}7574;\ 254{,}8580]$ \\ \hline
+  \end{tabular}
+\end{center}
+
+\subsection*{E. Uji Hipotesis Rata-Rata $Y$}
+
+Tolok ukur hipotetis adalah $\mu_0=14$ jam/7 hari. Statistik uji dengan $\nu=107$ adalah
+\[
+  t_{\mathrm{hitung}}=\frac{\bar Y-\mu_0}{s_Y/\sqrt n}=\frac{15{,}6481-14}{1{,}3305}=\frac{1{,}6481}{1{,}3305}=1{,}2387.
+\]
+
+\begin{center}
+  \small
+  \begin{tabular}{|l|l|c|c|c|c|}
+    \hline
+    \textbf{Arah} & \textbf{Daerah penolakan} & \textbf{90\%} & \textbf{95\%} & \textbf{99\%} & \textbf{Nilai-$p$} \\ \hline
+    Kiri ($H_1\colon\mu<14$) & $t<-t_{\alpha}$ & $-1{,}2895$ & $-1{,}6592$ & $-2{,}3617$ & $0{,}8909$ \\ \hline
+    Kanan ($H_1\colon\mu>14$) & $t>t_{\alpha}$ & $1{,}2895$ & $1{,}6592$ & $2{,}3617$ & $0{,}1091$ \\ \hline
+    Dua arah ($H_1\colon\mu\neq14$) & $|t|>t_{\alpha/2}$ & $1{,}6592$ & $1{,}9824$ & $2{,}6226$ & $0{,}2181$ \\ \hline
+  \end{tabular}
+\end{center}
+
+Nilai $t_{\mathrm{hitung}}=1{,}2387$ tidak masuk daerah penolakan pada ketiga arah dan ketiga tingkat kepercayaan sehingga keputusan seluruhnya adalah gagal menolak $H_0$.
+
+\subsection*{F. Pembagian Kelompok dan Uji $F$}
+
+Median $X$ adalah rata-rata pengamatan terurut ke-54 dan ke-55, yaitu $(3+3)/2=3$. Kelompok 1 memuat responden dengan $X\leq3$ dan kelompok 2 memuat responden dengan $X>3$.
+\begin{align*}
+  \text{Kelompok 1:}\quad & n_1=59,\ \textstyle\sum Y=776,\ \sum Y^2=19170, &
+  \bar Y_1 &= \frac{776}{59}=13{,}1525,\\
+  \text{Kelompok 2:}\quad & n_2=49,\ \textstyle\sum Y=914,\ \sum Y^2=27732, &
+  \bar Y_2 &= \frac{914}{49}=18{,}6531.
+\end{align*}
+Variansi kelompok dan rasio $F$ adalah
+\begin{align*}
+  s_1^2 &= \frac{19170-776^2/59}{58}=\frac{19170-10206{,}3729}{58}=\frac{8963{,}6271}{58}=154{,}5453,\\
+  s_2^2 &= \frac{27732-914^2/49}{48}=\frac{27732-17048{,}8980}{48}=\frac{10683{,}1020}{48}=222{,}5646,\\
+  F_{\mathrm{hitung}} &= \frac{s_1^2}{s_2^2}=\frac{154{,}5453}{222{,}5646}=0{,}6944,
+  \qquad (\nu_1,\nu_2)=(58,48).
+\end{align*}
+
+\begin{center}
+  \small
+  \begin{tabular}{|c|c|c|c|l|}
+    \hline
+    \textbf{$\alpha$} & \textbf{$f_{\alpha}(58,48)$} & \textbf{Batas bawah} & \textbf{Batas atas} & \textbf{Keputusan} \\ \hline
+    $0{,}05$ & $1{,}5901$ & $0{,}5829$ & $1{,}7401$ & Gagal menolak $H_0$ \\ \hline
+    $0{,}01$ & $1{,}9343$ & $0{,}4910$ & $2{,}0801$ & Gagal menolak $H_0$ \\ \hline
+  \end{tabular}
+\end{center}
+
+Rasio $0{,}6944$ berada di antara batas bawah dan batas atas pada kedua taraf. Nilai-$p$ dua arah adalah $2\times0{,}0921=0{,}1841$.
+
+\subsection*{G. Regresi Linier Sederhana}
+
+Koefisien garis kuadrat terkecil adalah
+\begin{align*}
+  b &= \frac{S_{XY}}{S_{XX}}=\frac{4705{,}4907}{15604{,}0810}=0{,}3016,\\
+  a &= \bar Y-b\bar X=15{,}6481-(0{,}3016)(7{,}8287)=15{,}6481-2{,}3608=13{,}2874,
+\end{align*}
+sehingga $\widehat Y=13{,}2874+0{,}3016X$. Korelasi dan koefisien determinasi adalah
+\[
+  r=\frac{S_{XY}}{\sqrt{S_{XX}S_{YY}}}=\frac{4705{,}4907}{\sqrt{(15604{,}0810)(20456{,}6296)}}=\frac{4705{,}4907}{17866{,}36}=0{,}2634,
+  \qquad R^2=r^2=0{,}0694.
+\]
+
+\subsection*{H. Uji-$t$ Kemiringan}
+
+Hipotesisnya adalah $H_0\colon\beta=0$ dan $H_1\colon\beta\neq0$ pada taraf 5\% dengan $\nu=n-2=106$.
+\begin{align*}
+  SSR &= b\,S_{XY}=(0{,}3016)(4705{,}4907)=1418{,}9649,\\
+  SSE &= S_{YY}-SSR=20456{,}6296-1418{,}9649=19037{,}6647,\\
+  MSE &= \frac{SSE}{n-2}=\frac{19037{,}6647}{106}=179{,}6006,\qquad s_e=\sqrt{179{,}6006}=13{,}4015,\\
+  SE_b &= \sqrt{\frac{MSE}{S_{XX}}}=\sqrt{\frac{179{,}6006}{15604{,}0810}}=0{,}1073,\\
+  t_{\mathrm{hitung}} &= \frac{b}{SE_b}=\frac{0{,}3016}{0{,}1073}=2{,}8108.
+\end{align*}
+Karena $t_{\mathrm{hitung}}=2{,}8108>t_{0{,}025;\,106}=1{,}9826$, uji klasik menolak $H_0$ dengan nilai-$p$ $0{,}0059$. Selang kepercayaan 95\% untuk kemiringan adalah $0{,}3016\pm(1{,}9826)(0{,}1073)$, yaitu $[0{,}0889;\ 0{,}5143]$. Pembanding HC3 pada Lampiran~2 memberi $t=1{,}5992$ dan nilai-$p$ $0{,}1128$ sehingga gagal menolak $H_0$.
+
+\subsection*{I. Interpolasi dan Ekstrapolasi}
+
+\begin{align*}
+  X=14:\quad \widehat Y &= 13{,}2874+(0{,}3016)(14)=17{,}5091 \text{ jam/7 hari (interpolasi)},\\
+  X=90:\quad \widehat Y &= 13{,}2874+(0{,}3016)(90)=40{,}4273 \text{ jam/7 hari (ekstrapolasi)}.
+\end{align*}
+Nilai $X=14$ berada di dalam rentang data 0--84, sedangkan $X=90$ berada di luar rentang tersebut sehingga prediksinya kurang dapat diandalkan.
